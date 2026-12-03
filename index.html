@@ -3,209 +3,668 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ReWear Sustainable Closet | 永續衣櫥</title>
+  <title>ThreadLoop 織迴 | 永續循環選物與衣櫥誌</title>
   <style>
-    :root { --primary: #2e7d32; --light: #e8f5e9; --dark: #1b5e20; --bg: #f9fbf9; --accent: #ffca28; }
+    :root {
+      --bg-paper: #F6F3EC;
+      --bg-card: #FCFBF7;
+      --bg-tint: #EFECE3;
+      --ink-main: #1E352F;
+      --ink-sub: #54615C;
+      --border-line: #D6D0C2;
+      --border-dark: #1E352F;
+      --terra: #C85A32;
+      --terra-soft: #F9EAE3;
+      --denim: #2B4C7E;
+      --denim-soft: #E9EFF7;
+      --ochre: #D99B26;
+      --ochre-soft: #FBF4E1;
+      --forest: #2D5A47;
+      --forest-soft: #E5EFEA;
+    }
     * { box-sizing: border-box; }
-    body { font-family: "Microsoft JhengHei", "Segoe UI", sans-serif; margin: 0; background: var(--bg); color: #333; line-height: 1.5; }
+    body {
+      font-family: "Noto Sans TC", "Microsoft JhengHei", "Segoe UI", sans-serif;
+      margin: 0;
+      background: var(--bg-paper);
+      color: var(--ink-main);
+      line-height: 1.58;
+      letter-spacing: 0.01em;
+    }
 
-    /* 導覽列 */
-    header { background: var(--primary); color: white; padding: 12px 24px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 8px rgba(0,0,0,0.12); }
-    header h1 { margin: 0; font-size: 20px; }
-    .nav-group { display: flex; align-items: center; flex-wrap: wrap; gap: 7px; }
-    nav button { background: transparent; border: 1px solid rgba(255,255,255,0.8); color: white; padding: 6px 12px; border-radius: 20px; cursor: pointer; font-size: 13px; transition: 0.2s; position: relative; }
-    nav button:hover, nav button.active { background: white; color: var(--primary); font-weight: bold; }
-    .notif-dot { background: #ff5252; color: white; border-radius: 999px; padding: 1px 6px; font-size: 11px; font-weight: bold; margin-left: 4px; display: inline-block; }
-    .badge-pill { background: rgba(0,0,0,0.22); padding: 6px 12px; border-radius: 20px; font-size: 13px; cursor: pointer; border: none; color: white; font-weight: bold; }
-    .badge-pill:hover { background: rgba(0,0,0,0.35); }
-    .lang-btn { background: var(--accent); color: #222; border: none; padding: 6px 12px; border-radius: 20px; cursor: pointer; font-size: 13px; font-weight: bold; }
-    .lang-btn:hover { background: #ffd54f; }
+    /* 主導覽列 */
+    header {
+      background: var(--bg-card);
+      border-bottom: 1.5px solid var(--border-dark);
+      padding: 14px 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .brand-wrap { display: flex; flex-direction: column; }
+    header h1 {
+      margin: 0;
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      color: var(--ink-main);
+    }
+    .brand-sub {
+      font-size: 11px;
+      color: var(--ink-sub);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-top: 1px;
+    }
+    .nav-group { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+    nav { display: flex; flex-wrap: wrap; gap: 4px; }
+    nav button {
+      background: transparent;
+      border: 1px solid transparent;
+      border-bottom: 2px solid transparent;
+      color: var(--ink-sub);
+      padding: 7px 12px;
+      border-radius: 4px 4px 0 0;
+      cursor: pointer;
+      font-size: 13.5px;
+      font-weight: 600;
+      transition: 0.18s;
+      position: relative;
+    }
+    nav button:hover { color: var(--ink-main); background: var(--bg-tint); }
+    nav button.active {
+      color: var(--ink-main);
+      border-bottom: 2.5px solid var(--terra);
+      background: var(--bg-paper);
+      font-weight: 800;
+    }
+    .notif-dot {
+      background: var(--terra);
+      color: white;
+      border-radius: 3px;
+      padding: 1px 6px;
+      font-size: 11px;
+      font-weight: bold;
+      margin-left: 4px;
+      display: inline-block;
+    }
+    .badge-pill {
+      background: var(--ink-main);
+      color: #FCFBF7;
+      padding: 7px 13px;
+      border-radius: 4px;
+      font-size: 13px;
+      cursor: pointer;
+      border: 1px solid var(--ink-main);
+      font-weight: 700;
+      transition: 0.18s;
+    }
+    .badge-pill:hover { background: var(--terra); border-color: var(--terra); }
+    .lang-btn {
+      background: var(--bg-paper);
+      color: var(--ink-main);
+      border: 1px solid var(--border-dark);
+      padding: 6px 12px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 12.5px;
+      font-weight: 700;
+      transition: 0.18s;
+    }
+    .lang-btn:hover { background: var(--ochre-soft); }
 
-    /* 主視覺 */
-    .hero { background: linear-gradient(135deg, #2e7d32, #66bb6a); color: white; text-align: center; padding: 34px 20px; }
-    .hero h2 { font-size: 28px; margin: 0 0 8px; }
-    .hero p { font-size: 15px; max-width: 680px; margin: 0 auto; opacity: 0.95; }
+    /* 主視覺：簡潔雜誌刊頭 */
+    .hero {
+      background: var(--bg-tint);
+      border-bottom: 1px solid var(--border-line);
+      padding: 26px 28px;
+    }
+    .hero-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .hero-brand-name {
+      font-size: 28px;
+      font-weight: 900;
+      color: var(--ink-main);
+      letter-spacing: 0.03em;
+      display: block;
+      margin-bottom: 4px;
+    }
+    .hero h2 {
+      font-size: 18px;
+      margin: 4px 0;
+      color: var(--ink-main);
+      font-weight: 700;
+    }
+    .hero p {
+      font-size: 14px;
+      max-width: 650px;
+      margin: 0;
+      color: var(--ink-sub);
+    }
+    .hero-stamp {
+      border: 1px dashed var(--border-dark);
+      padding: 10px 14px;
+      border-radius: 4px;
+      background: var(--bg-card);
+      font-size: 12.5px;
+      color: var(--ink-main);
+      font-weight: 600;
+      white-space: pre-line;
+    }
 
-    /* 區塊 */
-    .section { display: none; max-width: 1060px; margin: 26px auto; padding: 0 20px 50px; }
+    /* 主內容區塊 */
+    .section { display: none; max-width: 1100px; margin: 28px auto; padding: 0 24px 60px; }
     .section.active { display: block; }
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 10px;
+      border-bottom: 1.5px solid var(--border-dark);
+      padding-bottom: 10px;
+      margin-bottom: 20px;
+    }
+    .section-head h2 { margin: 0; font-size: 21px; font-weight: 800; }
 
     /* 篩選與搜尋列 */
-    .filter-bar { margin-bottom: 20px; display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
-    .filter-btn { background: white; border: 1px solid var(--primary); color: var(--primary); padding: 6px 14px; border-radius: 16px; cursor: pointer; font-size: 13px; }
-    .filter-btn.active { background: var(--primary); color: white; }
-    .search-input { padding: 6px 12px; border: 1px solid #c8e6c9; border-radius: 16px; font-size: 13px; min-width: 180px; background: white; }
-    .avail-toggle { font-size: 13px; color: #2e7d32; font-weight: bold; display: inline-flex; align-items: center; gap: 4px; cursor: pointer; margin-left: 4px; }
+    .filter-bar {
+      margin-bottom: 26px;
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+      background: var(--bg-card);
+      border: 1px solid var(--border-line);
+      padding: 12px 14px;
+      border-radius: 6px;
+    }
+    .filter-btn {
+      background: transparent;
+      border: 1px solid var(--border-line);
+      color: var(--ink-main);
+      padding: 6px 13px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 600;
+      transition: 0.15s;
+    }
+    .filter-btn:hover { border-color: var(--ink-main); }
+    .filter-btn.active {
+      background: var(--ink-main);
+      color: #FCFBF7;
+      border-color: var(--ink-main);
+    }
+    .search-input {
+      padding: 6px 12px;
+      border: 1px solid var(--border-line);
+      border-radius: 4px;
+      font-size: 13px;
+      min-width: 190px;
+      background: var(--bg-paper);
+      color: var(--ink-main);
+    }
+    .search-input:focus { outline: none; border-color: var(--ink-main); background: #fff; }
+    .avail-toggle {
+      font-size: 13px;
+      color: var(--ink-main);
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      cursor: pointer;
+      margin-left: 4px;
+    }
 
-    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(275px, 1fr)); gap: 20px; }
-    .card { background: white; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 12px rgba(0,0,0,0.07); transition: 0.2s; display: flex; flex-direction: column; justify-content: space-between; position: relative; }
-    .card:hover { transform: translateY(-4px); }
-    .card.sold-card { opacity: 0.72; }
-    .card-img { height: 175px; background: var(--light); display: flex; align-items: center; justify-content: center; font-size: 56px; overflow: hidden; position: relative; cursor: zoom-in; }
-    .card-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.2s; }
-    .card-img:hover img { transform: scale(1.03); }
-    .zoom-hint { position: absolute; bottom: 8px; left: 8px; background: rgba(0,0,0,0.55); color: white; font-size: 11px; padding: 2px 8px; border-radius: 10px; pointer-events: none; }
+    /* ============================================================
+       剪貼簿／明信片感市集 (Scrapbook Photo-Print)
+       ============================================================ */
+    .scrapbook-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 26px 22px;
+      padding: 6px 4px 16px;
+    }
+    .scrap-card {
+      background: #FFFDF9;
+      border: 1.5px solid var(--border-dark);
+      border-radius: 8px;
+      padding: 12px 12px 16px;
+      box-shadow: 4px 5px 0px rgba(30, 53, 47, 0.12);
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+    }
+    .scrap-card:nth-child(3n+1) { transform: rotate(-1.1deg); }
+    .scrap-card:nth-child(3n+2) { transform: rotate(0.9deg); }
+    .scrap-card:nth-child(3n)   { transform: rotate(-0.6deg); }
+    .scrap-card:hover {
+      transform: rotate(0deg) translateY(-4px);
+      box-shadow: 6px 9px 0px rgba(30, 53, 47, 0.18);
+      z-index: 5;
+    }
+    .scrap-card.sold-card { opacity: 0.68; }
 
-    /* 收藏按鈕 */
-    .fav-btn { position: absolute; top: 10px; right: 10px; background: rgba(255,255,255,0.92); border: 1px solid #ddd; border-radius: 20px; padding: 4px 10px; font-size: 12px; font-weight: bold; cursor: pointer; color: #555; box-shadow: 0 2px 6px rgba(0,0,0,0.1); transition: 0.15s; z-index: 2; }
-    .fav-btn:hover { background: #fffde7; border-color: #fbc02d; }
-    .fav-btn.saved { background: #fff8e1; color: #f57f17; border-color: #ffb300; }
+    /* 右上角編號貼紙 (#01, #02) */
+    .scrap-badge-num {
+      position: absolute;
+      top: -10px;
+      right: 14px;
+      background: var(--ink-main);
+      color: #FCFBF7;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12.5px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 4px;
+      letter-spacing: 0.05em;
+      z-index: 3;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.16);
+    }
 
-    .card-body { padding: 15px; flex: 1; display: flex; flex-direction: column; }
-    .card-body p { font-size: 14px; color: #555; flex: 1; margin: 6px 0 10px; }
-    .card-body h3 { margin: 6px 0 0; font-size: 17px; }
-    .tag { background: var(--light); color: var(--dark); padding: 2px 8px; border-radius: 5px; font-size: 12px; display: inline-block; margin-right: 4px; margin-bottom: 3px; }
-    .owner-tag { background: #e3f2fd; color: #1565c0; padding: 2px 8px; border-radius: 5px; font-size: 12px; display: inline-block; margin-right: 4px; margin-bottom: 3px; }
-    .status-tag { background: #fff3e0; color: #e65100; padding: 2px 8px; border-radius: 5px; font-size: 12px; font-weight: bold; }
-    .points { color: #e65100; font-weight: bold; font-size: 16px; margin-bottom: 10px; }
+    /* 相紙框照片區 */
+    .scrap-photo-frame {
+      height: 195px;
+      background: var(--bg-tint);
+      border: 1px solid var(--border-line);
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 62px;
+      overflow: hidden;
+      position: relative;
+      cursor: zoom-in;
+      margin-bottom: 12px;
+    }
+    .scrap-photo-frame img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.25s; }
+    .scrap-photo-frame:hover img { transform: scale(1.04); }
+
+    .zoom-hint {
+      position: absolute;
+      bottom: 8px;
+      left: 8px;
+      background: rgba(30, 53, 47, 0.84);
+      color: #FCFBF7;
+      font-size: 11px;
+      padding: 2px 7px;
+      border-radius: 3px;
+      pointer-events: none;
+    }
+
+    /* 收藏愛心鈕 */
+    .fav-btn {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      background: rgba(252, 251, 247, 0.94);
+      border: 1px solid var(--border-line);
+      border-radius: 4px;
+      padding: 4px 9px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      color: var(--ink-main);
+      transition: 0.15s;
+      z-index: 2;
+    }
+    .fav-btn:hover { border-color: var(--terra); background: var(--terra-soft); }
+    .fav-btn.saved { background: var(--terra-soft); color: var(--terra); border-color: var(--terra); }
+
+    .scrap-body { flex: 1; display: flex; flex-direction: column; padding: 0 2px; }
+    .scrap-body h3 { margin: 6px 0 4px; font-size: 17.5px; font-weight: 800; color: var(--ink-main); }
+    .scrap-body p { font-size: 13.5px; color: var(--ink-sub); flex: 1; margin: 0 0 10px; }
+
+    .tag {
+      background: var(--forest-soft);
+      color: var(--forest);
+      border: 1px solid #C6DCD1;
+      padding: 2px 7px;
+      border-radius: 3px;
+      font-size: 11.5px;
+      font-weight: 700;
+      display: inline-block;
+      margin-right: 4px;
+      margin-bottom: 3px;
+    }
+    .owner-tag {
+      background: var(--denim-soft);
+      color: var(--denim);
+      border: 1px solid #C5D5EA;
+      padding: 2px 7px;
+      border-radius: 3px;
+      font-size: 11.5px;
+      font-weight: 700;
+      display: inline-block;
+      margin-right: 4px;
+      margin-bottom: 3px;
+    }
+    .status-tag {
+      background: var(--terra-soft);
+      color: var(--terra);
+      border: 1px solid #EBC4B5;
+      padding: 2px 8px;
+      border-radius: 3px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .points {
+      color: var(--terra);
+      font-weight: 800;
+      font-size: 15.5px;
+      margin-bottom: 10px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border-line);
+    }
 
     .card-btns { display: flex; gap: 6px; flex-wrap: wrap; }
-    .btn-swap { flex: 1; background: var(--primary); color: white; border: none; padding: 8px 10px; border-radius: 8px; cursor: pointer; font-size: 13px; font-weight: bold; min-width: 85px; }
-    .btn-swap:hover { background: var(--dark); }
-    .btn-swap:disabled { background: #9e9e9e; cursor: not-allowed; }
-    .btn-bargain { background: #fff8e1; color: #bf360c; border: 1px solid #ffb300; padding: 8px 10px; border-radius: 8px; cursor: pointer; font-size: 13px; font-weight: bold; }
-    .btn-bargain:hover { background: #ffecb3; }
-    .btn-comment { background: #f1f8e9; color: #2e7d32; border: 1px solid #a5d6a7; padding: 8px 10px; border-radius: 8px; cursor: pointer; font-size: 13px; font-weight: bold; }
-    .btn-comment:hover { background: #dcedc8; }
+    .btn-swap {
+      flex: 1;
+      background: var(--ink-main);
+      color: #FCFBF7;
+      border: 1px solid var(--ink-main);
+      padding: 8px 10px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 700;
+      min-width: 82px;
+      transition: 0.15s;
+    }
+    .btn-swap:hover { background: var(--terra); border-color: var(--terra); }
+    .btn-swap:disabled { background: #A3A8A4; border-color: #A3A8A4; cursor: not-allowed; }
+    .btn-bargain {
+      background: var(--ochre-soft);
+      color: #7A4F00;
+      border: 1px solid #E2C07D;
+      padding: 8px 10px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .btn-bargain:hover { background: #F5E6BE; }
+    .btn-comment {
+      background: var(--bg-paper);
+      color: var(--ink-main);
+      border: 1px solid var(--border-line);
+      padding: 8px 10px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .btn-comment:hover { border-color: var(--ink-main); background: var(--bg-tint); }
+
+    /* SDGs 12 & 13 介紹卡（放在衣櫃碳排檢測區） */
+    .sdg-card {
+      background: var(--bg-paper);
+      border: 1.5px solid var(--border-dark);
+      border-radius: 6px;
+      padding: 16px 18px;
+      margin-bottom: 18px;
+    }
+    .sdg-card h3 {
+      margin: 0 0 10px;
+      font-size: 15.5px;
+      font-weight: 800;
+      color: var(--ink-main);
+    }
+    .sdg-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 12px;
+    }
+    .sdg-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border-line);
+      border-left: 4px solid var(--forest);
+      padding: 10px 12px;
+      border-radius: 4px;
+      font-size: 13.5px;
+    }
+    .sdg-item.sdg13 { border-left-color: var(--denim); }
+    .sdg-item strong { display: block; margin-bottom: 4px; color: var(--ink-main); }
 
     /* 圖示與星等選擇器 */
     .icon-picker { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 4px; }
-    .icon-opt { width: 42px; height: 42px; font-size: 22px; border: 2px solid #ddd; border-radius: 10px; background: white; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: 0.15s; }
-    .icon-opt:hover { border-color: #81c784; background: #f1f8e9; }
-    .icon-opt.selected { border-color: var(--primary); background: var(--light); transform: scale(1.06); }
+    .icon-opt {
+      width: 42px; height: 42px; font-size: 21px;
+      border: 1px solid var(--border-line); border-radius: 4px;
+      background: var(--bg-paper); cursor: pointer;
+      display: flex; align-items: center; justify-content: center; transition: 0.15s;
+    }
+    .icon-opt:hover { border-color: var(--ink-main); }
+    .icon-opt.selected { border: 2px solid var(--terra); background: var(--terra-soft); }
 
     .star-picker { display: inline-flex; gap: 6px; align-items: center; margin-top: 2px; }
-    .star-btn { background: #fff8e1; border: 1px solid #ffd54f; color: #ffb300; font-size: 22px; line-height: 1; padding: 5px 8px; border-radius: 8px; cursor: pointer; transition: 0.15s; }
-    .star-btn:hover { background: #ffecb3; transform: scale(1.06); }
-    .star-btn.active { background: #fff3c4; border-color: #ffa000; color: #ff8f00; }
-    .star-label { font-size: 13px; font-weight: bold; color: #2e7d32; margin-left: 6px; }
+    .star-btn {
+      background: var(--ochre-soft); border: 1px solid #E2C07D; color: var(--ochre);
+      font-size: 20px; line-height: 1; padding: 5px 8px; border-radius: 4px; cursor: pointer; transition: 0.15s;
+    }
+    .star-btn:hover { border-color: var(--terra); }
+    .star-btn.active { background: #F6E4B4; border-color: #C48814; color: #B57700; }
+    .star-label { font-size: 13px; font-weight: 700; color: var(--ink-main); margin-left: 6px; }
 
-    .inline-fill { display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; font-size: 14px; }
-    .inline-fill input { width: 90px; padding: 8px 10px; border: 1px solid #ccc; border-radius: 8px; font-size: 14px; text-align: center; }
+    .inline-fill { display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; font-size: 14px; font-weight: 600; }
+    .inline-fill input {
+      width: 88px; padding: 8px 10px; border: 1px solid var(--border-line);
+      border-radius: 4px; font-size: 14px; text-align: center; background: var(--bg-paper);
+    }
 
-    /* 表單與區塊 */
-    .box { background: white; padding: 24px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.07); margin-bottom: 20px; }
-    .rule-note { background: #e8f5e9; border-left: 4px solid var(--primary); padding: 12px 16px; border-radius: 6px; margin-bottom: 18px; font-size: 14px; }
-    .notif-banner { background: #fff8e1; border-left: 4px solid #ffb300; padding: 12px 16px; border-radius: 6px; margin-bottom: 18px; font-size: 14px; }
-    .empty-tip { color: #666; font-size: 14px; background: #f6f8f6; padding: 14px 16px; border-radius: 10px; }
+    /* 工坊筆記框與表單 */
+    .box {
+      background: var(--bg-card);
+      border: 1px solid var(--border-line);
+      padding: 24px;
+      border-radius: 6px;
+      margin-bottom: 22px;
+    }
+    .rule-note {
+      background: var(--forest-soft);
+      border-left: 4px solid var(--forest);
+      padding: 12px 16px;
+      border-radius: 3px;
+      margin-bottom: 18px;
+      font-size: 14px;
+      color: var(--ink-main);
+    }
+    .notif-banner {
+      background: var(--terra-soft);
+      border-left: 4px solid var(--terra);
+      padding: 12px 16px;
+      border-radius: 3px;
+      margin-bottom: 18px;
+      font-size: 14px;
+    }
+    .empty-tip {
+      color: var(--ink-sub);
+      font-size: 14px;
+      background: var(--bg-paper);
+      border: 1px dashed var(--border-line);
+      padding: 16px;
+      border-radius: 4px;
+    }
     .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 15px; }
     .form-group { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; }
-    .form-group label { font-weight: bold; font-size: 14px; }
-    .form-group input, .form-group select, .form-group textarea { padding: 9px 12px; border: 1px solid #ccc; border-radius: 8px; font-size: 14px; font-family: inherit; }
-    .img-preview { max-height: 150px; border-radius: 8px; display: none; margin-top: 6px; border: 1px solid #ddd; object-fit: cover; }
+    .form-group label { font-weight: 700; font-size: 13.5px; color: var(--ink-main); }
+    .form-group input, .form-group select, .form-group textarea {
+      padding: 9px 12px; border: 1px solid var(--border-line); border-radius: 4px;
+      font-size: 14px; font-family: inherit; background: var(--bg-paper); color: var(--ink-main);
+    }
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+      outline: none; border-color: var(--ink-main); background: #fff;
+    }
+    .img-preview { max-height: 150px; border-radius: 4px; display: none; margin-top: 6px; border: 1px solid var(--border-line); object-fit: cover; }
 
-    /* 碳排檢測與有感化面板 */
-    .question { margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px dashed #e5ece5; }
+    /* 碳排檢測 */
+    .question { margin-bottom: 16px; padding-bottom: 14px; border-bottom: 1px dashed var(--border-line); }
     .question:last-of-type { border-bottom: none; }
-    .question label { display: inline-block; margin: 3px 0; cursor: pointer; font-size: 14px; }
-    .result-box { display: none; margin-top: 20px; padding: 20px; background: #f3faf3; border: 1px solid #c8e6c9; border-left: 6px solid var(--primary); border-radius: 12px; }
-    .feel-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr)); gap: 12px; margin: 14px 0; }
-    .feel-card { background: white; border: 1px solid #dcebdc; border-radius: 10px; padding: 12px 14px; }
-    .feel-card .feel-title { font-size: 12px; color: #555; font-weight: bold; }
-    .feel-card .feel-val { font-size: 20px; font-weight: bold; color: var(--dark); margin: 4px 0; }
-    .feel-card .feel-sub { font-size: 12px; color: #2e7d32; }
-    .feel-compare { background: #fffde7; border: 1px solid #ffe082; border-radius: 10px; padding: 12px 14px; margin: 12px 0; font-size: 14px; }
+    .question label { display: inline-block; margin: 4px 0; cursor: pointer; font-size: 14px; color: var(--ink-main); }
+    .result-box {
+      display: none; margin-top: 22px; padding: 22px; background: var(--bg-paper);
+      border: 1.5px solid var(--border-dark); border-left: 6px solid var(--terra); border-radius: 6px;
+    }
+    .feel-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(205px, 1fr)); gap: 14px; margin: 16px 0; }
+    .feel-card { background: var(--bg-card); border: 1px solid var(--border-line); border-radius: 4px; padding: 14px; }
+    .feel-card .feel-title { font-size: 12px; color: var(--ink-sub); font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; }
+    .feel-card .feel-val { font-size: 22px; font-weight: 800; color: var(--ink-main); margin: 5px 0; }
+    .feel-card .feel-sub { font-size: 12.5px; color: var(--forest); }
+    .feel-compare { background: var(--ochre-soft); border: 1px solid #E2C07D; border-radius: 4px; padding: 12px 14px; margin: 12px 0; font-size: 14px; }
 
-    /* DIY 創意卡片與按讚獎賞 */
-    .diy-card { background: white; padding: 20px; border-radius: 12px; margin-bottom: 15px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); display: flex; justify-content: space-between; align-items: center; gap: 15px; flex-wrap: wrap; border-left: 5px solid #66bb6a; }
-    .diy-thumb { width: 92px; height: 92px; border-radius: 10px; object-fit: cover; border: 1px solid #e0e0e0; flex-shrink: 0; }
+    /* DIY 改造工坊條目 */
+    .diy-card {
+      background: var(--bg-card); border: 1px solid var(--border-line); border-left: 5px solid var(--denim);
+      padding: 20px; border-radius: 6px; margin-bottom: 15px;
+      display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap;
+    }
+    .diy-card:hover { border-color: var(--border-dark); }
+    .diy-thumb { width: 96px; height: 96px; border-radius: 4px; object-fit: cover; border: 1px solid var(--border-line); flex-shrink: 0; }
     .diy-info { flex: 1; min-width: 240px; }
-    .diy-info h3 { margin: 6px 0 4px; font-size: 17px; }
-    .diy-info p { margin: 0 0 8px; font-size: 14px; color: #555; }
-    .diy-meta { font-size: 13px; color: #2e7d32; font-weight: bold; }
+    .diy-info h3 { margin: 6px 0 4px; font-size: 17px; font-weight: 800; }
+    .diy-info p { margin: 0 0 8px; font-size: 14px; color: var(--ink-sub); }
+    .diy-meta { font-size: 13px; color: var(--terra); font-weight: 700; }
     .diy-actions { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; }
     .diy-btn-row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
-    .btn-like { background: #fff0f3; color: #c62828; border: 1px solid #ef9a9a; padding: 7px 14px; border-radius: 20px; cursor: pointer; font-size: 13px; font-weight: bold; transition: 0.2s; }
-    .btn-like:hover { background: #ffcdd2; }
-    .btn-like.liked { background: #e53935; color: white; border-color: #e53935; }
-    .btn-like:disabled { opacity: 0.75; cursor: not-allowed; }
-    .btn-danger-sm { background: #ffebee; color: #c62828; border: 1px solid #ef9a9a; padding: 5px 10px; border-radius: 8px; cursor: pointer; font-size: 12px; font-weight: bold; }
-    .btn-danger-sm:hover { background: #ffcdd2; }
+    .btn-like {
+      background: var(--terra-soft); color: var(--terra); border: 1px solid #E5B4A3;
+      padding: 7px 14px; border-radius: 4px; cursor: pointer; font-size: 13px; font-weight: 700; transition: 0.15s;
+    }
+    .btn-like:hover { background: #F3D5C8; }
+    .btn-like.liked { background: var(--terra); color: white; border-color: var(--terra); }
+    .btn-like:disabled { opacity: 0.78; cursor: not-allowed; }
+    .btn-danger-sm {
+      background: #FBE9E7; color: #B71C1C; border: 1px solid #E5A9A4;
+      padding: 5px 10px; border-radius: 4px; cursor: pointer; font-size: 12px; font-weight: 700;
+    }
+    .btn-danger-sm:hover { background: #F5CECA; }
 
-    /* 我的衣櫃區塊 */
-    .stats-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 14px; margin-bottom: 22px; }
-    .stat-card { background: var(--light); padding: 15px; border-radius: 10px; text-align: center; }
-    .stat-num { font-size: 25px; font-weight: bold; color: var(--dark); }
+    /* 我的衣櫃帳本區 */
+    .stats-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 14px; margin-bottom: 24px; }
+    .stat-card { background: var(--bg-paper); border: 1px solid var(--border-line); padding: 16px; border-radius: 4px; text-align: center; }
+    .stat-num { font-size: 26px; font-weight: 800; color: var(--ink-main); margin-top: 4px; }
 
-    .mini-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 14px; margin-bottom: 22px; }
-    .mini-card { border: 1px solid #e0e0e0; border-radius: 10px; overflow: hidden; background: #fff; display: flex; flex-direction: column; }
-    .mini-img { height: 120px; background: var(--light); display: flex; align-items: center; justify-content: center; font-size: 42px; overflow: hidden; }
+    .mini-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(245px, 1fr)); gap: 14px; margin-bottom: 24px; }
+    .mini-card { border: 1px solid var(--border-line); border-radius: 4px; overflow: hidden; background: var(--bg-paper); display: flex; flex-direction: column; }
+    .mini-img { height: 124px; background: var(--bg-tint); border-bottom: 1px solid var(--border-line); display: flex; align-items: center; justify-content: center; font-size: 42px; overflow: hidden; }
     .mini-img img { width: 100%; height: 100%; object-fit: cover; }
     .mini-body { padding: 12px; flex: 1; display: flex; flex-direction: column; }
-    .mini-body h4 { margin: 4px 0; font-size: 15px; }
-    .mini-body p { margin: 0 0 8px; font-size: 13px; color: #666; flex: 1; }
+    .mini-body h4 { margin: 4px 0; font-size: 15px; font-weight: 800; }
+    .mini-body p { margin: 0 0 8px; font-size: 13px; color: var(--ink-sub); flex: 1; }
 
-    .offer-item { border: 1px solid #e0e0e0; border-radius: 10px; padding: 14px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; background: #fafafa; }
+    .offer-item {
+      border: 1px solid var(--border-line); border-radius: 4px; padding: 14px; margin-bottom: 10px;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; background: var(--bg-paper);
+    }
     .offer-actions { display: flex; gap: 8px; }
-    .btn-accept { background: var(--primary); color: white; border: none; padding: 7px 14px; border-radius: 6px; cursor: pointer; font-weight: bold; font-size: 13px; }
-    .btn-reject { background: #ef5350; color: white; border: none; padding: 7px 14px; border-radius: 6px; cursor: pointer; font-weight: bold; font-size: 13px; }
+    .btn-accept {
+      background: var(--ink-main); color: #FCFBF7; border: 1px solid var(--ink-main);
+      padding: 7px 14px; border-radius: 4px; cursor: pointer; font-weight: 700; font-size: 13px;
+    }
+    .btn-accept:hover { background: var(--forest); border-color: var(--forest); }
+    .btn-reject {
+      background: transparent; color: #B71C1C; border: 1px solid #D99B96;
+      padding: 7px 14px; border-radius: 4px; cursor: pointer; font-weight: 700; font-size: 13px;
+    }
+    .btn-reject:hover { background: #FBE9E7; }
 
     ul.record-list { padding-left: 20px; margin: 8px 0 0; }
-    ul.record-list li { margin-bottom: 6px; font-size: 14px; }
+    ul.record-list li { margin-bottom: 6px; font-size: 14px; color: var(--ink-main); }
 
-    /* 留言列表樣式 */
-    .comment-list { max-height: 250px; overflow-y: auto; border: 1px solid #e0e0e0; border-radius: 10px; padding: 12px; background: #fafafa; margin: 10px 0 10px; }
-    .comment-item { padding: 8px 10px; border-bottom: 1px solid #eaeaea; font-size: 14px; }
+    /* 問答討論區 */
+    .comment-list { max-height: 250px; overflow-y: auto; border: 1px solid var(--border-line); border-radius: 4px; padding: 12px; background: var(--bg-paper); margin: 10px 0; }
+    .comment-item { padding: 8px 10px; border-bottom: 1px solid var(--border-line); font-size: 14px; }
     .comment-item:last-child { border-bottom: none; }
-    .comment-meta { font-size: 12px; color: #2e7d32; font-weight: bold; margin-bottom: 2px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-    .btn-reply-sm { background: #e8f5e9; color: #1b5e20; border: 1px solid #a5d6a7; border-radius: 6px; padding: 2px 8px; font-size: 11px; font-weight: bold; cursor: pointer; }
-    .btn-reply-sm:hover { background: #c8e6c9; }
-    .reply-bar { display: none; justify-content: space-between; align-items: center; background: #e8f5e9; color: #1b5e20; padding: 6px 10px; border-radius: 8px; font-size: 12px; font-weight: bold; margin-bottom: 8px; }
+    .comment-meta { font-size: 12px; color: var(--forest); font-weight: 700; margin-bottom: 2px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .btn-reply-sm { background: var(--bg-card); color: var(--ink-main); border: 1px solid var(--border-line); border-radius: 3px; padding: 2px 8px; font-size: 11px; font-weight: 700; cursor: pointer; }
+    .btn-reply-sm:hover { border-color: var(--ink-main); }
+    .reply-bar { display: none; justify-content: space-between; align-items: center; background: var(--forest-soft); color: var(--forest); padding: 6px 10px; border-radius: 4px; font-size: 12px; font-weight: 700; margin-bottom: 8px; }
     .comment-form { display: flex; gap: 8px; }
-    .comment-form input { flex: 1; padding: 8px 12px; border: 1px solid #ccc; border-radius: 8px; font-size: 14px; }
+    .comment-form input { flex: 1; padding: 8px 12px; border: 1px solid var(--border-line); border-radius: 4px; font-size: 14px; background: var(--bg-paper); }
 
-    /* 重置系統區 */
-    .reset-zone { margin-top: 18px; padding-top: 14px; border-top: 1px dashed #ddd; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
-    .btn-reset-subtle { background: transparent; color: #b71c1c; border: 1px solid #ef9a9a; padding: 5px 10px; border-radius: 8px; font-size: 12px; cursor: pointer; }
-    .btn-reset-subtle:hover { background: #ffebee; }
+    /* 重置區 */
+    .reset-zone { margin-top: 18px; padding-top: 14px; border-top: 1px dashed var(--border-line); display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .btn-reset-subtle { background: transparent; color: #B71C1C; border: 1px solid #D99B96; padding: 5px 10px; border-radius: 4px; font-size: 12px; cursor: pointer; }
+    .btn-reset-subtle:hover { background: #FBE9E7; }
 
-    /* 彈出視窗與全螢幕圖片檢視 */
-    .modal-backdrop { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.52); z-index: 200; align-items: center; justify-content: center; padding: 20px; }
+    /* 彈出視窗與全螢幕看圖 */
+    .modal-backdrop { display: none; position: fixed; inset: 0; background: rgba(20, 34, 30, 0.56); z-index: 200; align-items: center; justify-content: center; padding: 20px; }
     .modal-backdrop.open { display: flex; }
-    .modal-card { background: white; max-width: 480px; width: 100%; border-radius: 14px; padding: 24px; box-shadow: 0 10px 30px rgba(0,0,0,0.22); animation: popIn 0.18s ease-out; max-height: 90vh; overflow-y: auto; }
-    @keyframes popIn { from { transform: scale(0.95); opacity: 0; } to { transform: scale(1); opacity: 1; } }
-    .modal-card h3 { margin: 0; color: var(--dark); }
+    .modal-card {
+      background: var(--bg-card); border: 1.5px solid var(--border-dark); max-width: 490px; width: 100%;
+      border-radius: 6px; padding: 24px; box-shadow: 0 14px 34px rgba(0,0,0,0.22);
+      animation: popIn 0.16s ease-out; max-height: 90vh; overflow-y: auto;
+    }
+    @keyframes popIn { from { transform: translateY(6px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+    .modal-card h3 { margin: 0; color: var(--ink-main); font-weight: 800; }
     .modal-header-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 10px; }
-    .step-content { background: var(--bg); border: 1px solid #e0e0e0; border-radius: 10px; padding: 14px 16px; white-space: pre-line; font-size: 14px; line-height: 1.7; margin: 12px 0 16px; }
-    .confirm-box { background: var(--bg); border: 1px solid #dce7dc; border-radius: 10px; padding: 14px; margin: 12px 0 16px; font-size: 14px; }
+    .step-content { background: var(--bg-paper); border: 1px solid var(--border-line); border-radius: 4px; padding: 14px 16px; white-space: pre-line; font-size: 14px; line-height: 1.7; margin: 12px 0 16px; }
+    .confirm-box { background: var(--bg-paper); border: 1px solid var(--border-line); border-radius: 4px; padding: 14px; margin: 12px 0 16px; font-size: 14px; }
 
-    .lightbox-backdrop { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.86); z-index: 300; align-items: center; justify-content: center; padding: 24px; cursor: zoom-out; }
+    .lightbox-backdrop { display: none; position: fixed; inset: 0; background: rgba(18, 28, 25, 0.88); z-index: 300; align-items: center; justify-content: center; padding: 24px; cursor: zoom-out; }
     .lightbox-backdrop.open { display: flex; }
-    .lightbox-box { max-width: 90vw; max-height: 88vh; display: flex; flex-direction: column; align-items: center; gap: 10px; cursor: default; }
-    .lightbox-box img { max-width: 90vw; max-height: 78vh; border-radius: 12px; box-shadow: 0 12px 36px rgba(0,0,0,0.5); object-fit: contain; background: white; }
-    .lightbox-emoji { font-size: 120px; background: var(--light); width: 220px; height: 220px; border-radius: 24px; display: flex; align-items: center; justify-content: center; }
-    .lightbox-caption { color: white; font-size: 15px; font-weight: bold; text-align: center; }
+    .lightbox-box { max-width: 90vw; max-height: 88vh; display: flex; flex-direction: column; align-items: center; gap: 12px; cursor: default; }
+    .lightbox-box img { max-width: 90vw; max-height: 76vh; border-radius: 4px; border: 3px solid #FCFBF7; box-shadow: 0 12px 36px rgba(0,0,0,0.5); object-fit: contain; background: #FCFBF7; }
+    .lightbox-emoji { font-size: 110px; background: var(--bg-paper); border: 3px solid #FCFBF7; width: 220px; height: 220px; border-radius: 6px; display: flex; align-items: center; justify-content: center; }
+    .lightbox-caption { color: #FCFBF7; font-size: 15px; font-weight: 700; text-align: center; }
   </style>
 </head>
 <body>
 
-  <!-- 導覽列 -->
+  <!-- 主導覽列 -->
   <header>
-    <h1 id="brand-title">🌱 ReWear 永續衣櫥</h1>
+    <div class="brand-wrap">
+      <h1 id="brand-title">ThreadLoop 織迴</h1>
+      <span class="brand-sub" id="brand-sub">Circular Wardrobe & Upcycle Studio</span>
+    </div>
     <div class="nav-group">
       <nav>
-        <button id="nav-market" onclick="showSection('market')">二手衣市集</button>
+        <button id="nav-market" onclick="showSection('market')">二手選物市集</button>
         <button id="nav-list" onclick="showSection('list-item')">上架衣物</button>
-        <button id="nav-quiz" onclick="showSection('quiz')">衣櫃碳排有感檢測</button>
-        <button id="nav-diy" onclick="showSection('diy')">舊衣 DIY 改造</button>
+        <button id="nav-quiz" onclick="showSection('quiz')">衣櫃碳排檢測</button>
+        <button id="nav-diy" onclick="showSection('diy')">舊衣改造工坊</button>
         <button id="nav-closet" onclick="showSection('closet')">我的衣櫃 <span id="nav-notif-badge" class="notif-dot" style="display:none;">0</span></button>
       </nav>
       <button class="badge-pill" id="user-badge-btn" onclick="openUserModal()">👤 請先登入</button>
-      <button class="lang-btn" id="lang-toggle" onclick="toggleLang()">English / 中文</button>
+      <button class="lang-btn" id="lang-toggle" onclick="toggleLang()">EN / 中文</button>
     </div>
   </header>
 
-  <!-- 主視覺標語 -->
+  <!-- 主視覺刊頭 -->
   <div class="hero">
-    <h2 id="hero-title">少買一點、多換一點，衣櫥更永續</h2>
-    <p id="hero-desc">實踐 SDG 12 責任消費與 SDG 13 氣候行動</p>
+    <div class="hero-inner">
+      <div>
+        <span class="hero-brand-name" id="hero-brand">ThreadLoop 織迴</span>
+        <h2 id="hero-title">少買一件新衣、多換一次循環，讓衣櫃成為減碳起點</h2>
+        <p id="hero-desc">以點數取代現金流通閒置衣物，把看不見的製衣碳排與水足跡轉化為日常行動。</p>
+      </div>
+      <div class="hero-stamp" id="hero-stamp">✦ 新帳號完成首次碳排檢測：+150 pt
+✦ 改造創意每獲 1 讚：創作者 +1 pt</div>
+    </div>
   </div>
 
-  <!-- 1. 二手衣市集 -->
+  <!-- 1. 二手選物市集 -->
   <div id="market" class="section">
-    <h2 id="market-title">👕 二手衣交換市集</h2>
+    <div class="section-head">
+      <h2 id="market-title">二手選物交換市集</h2>
+    </div>
     <div class="filter-bar">
-      <span id="filter-label">分類篩選：</span>
+      <span id="filter-label" style="font-weight:700; font-size:13px;">分類篩選：</span>
       <button class="filter-btn active" id="f-all" onclick="filterItems('all', this)">全部衣物</button>
       <button class="filter-btn" id="f-top" onclick="filterItems('top', this)">上衣 / 外套</button>
       <button class="filter-btn" id="f-bottom" onclick="filterItems('bottom', this)">褲裝 / 裙裝</button>
@@ -213,15 +672,17 @@
       <input type="text" id="market-search" class="search-input" placeholder="搜尋衣物或賣家..." oninput="renderMarket()">
       <label class="avail-toggle"><input type="checkbox" id="only-avail-chk" onchange="renderMarket()"> <span id="only-avail-lbl">只看可交換</span></label>
     </div>
-    <div class="grid" id="item-grid"></div>
+    <div class="scrapbook-grid" id="item-grid"></div>
   </div>
 
   <!-- 2. 上架衣物 -->
   <div id="list-item" class="section">
-    <h2 id="list-title">📤 上架閒置衣物（上傳照片＋自行設定點數，成交才拿點數）</h2>
+    <div class="section-head">
+      <h2 id="list-title">上架閒置衣物（上傳照片＋自行設定點數）</h2>
+    </div>
     <div class="box">
       <div class="rule-note" id="rule-note">
-        💡 <strong>交換與點數規則：</strong>你可以自行設定想要的交換點數並上傳真實衣物照片（若未傳照片也可從下方挑選基礎服飾圖示）；上架時<strong>不會直接發放點數</strong>，必須等到成交後才會拿到對應點數！
+        <strong>交換與點數規則：</strong>你可以自行設定想要的交換點數並上傳真實衣物照片（若未傳照片也可從下方挑選基礎服飾圖示）；上架時<strong>不會直接發放點數</strong>，必須等到成交後才會拿到對應點數。
       </div>
       <form onsubmit="handleAddItem(event)">
         <div class="form-grid">
@@ -264,12 +725,16 @@
     </div>
   </div>
 
-  <!-- 3. 衣櫃碳排有感檢測 -->
+  <!-- 3. 衣櫃碳排有感檢測（含 SDGs 12 & 13 關聯說明） -->
   <div id="quiz" class="section">
-    <h2 id="quiz-title">🌍 衣櫃碳排有感檢測——把抽象碳排變成生活感受</h2>
+    <div class="section-head">
+      <h2 id="quiz-title">衣櫃碳排有感檢測——把抽象碳排變成生活感受</h2>
+    </div>
     <div class="box">
+      <div class="sdg-card" id="sdg-info-box"></div>
+
       <div class="rule-note" id="quiz-reward-note">
-        🎁 <strong>初次檢測獎勵：</strong>新帳號初始為 0 點，<strong>首次完成衣櫃碳排有感檢測即可獲得 +150 pt 永續啟動點數</strong>（每個帳號限領一次，測驗可重複進行）！
+        <strong>初次檢測獎勵：</strong>新帳號初始為 0 點，<strong>首次完成衣櫃碳排有感檢測即可獲得 +150 pt 永續啟動點數</strong>（每個帳號限領一次，測驗可重複進行）。
       </div>
 
       <div class="question">
@@ -312,14 +777,16 @@
     </div>
   </div>
 
-  <!-- 4. 舊衣 DIY 改造 -->
+  <!-- 4. 舊衣 DIY 改造工坊 -->
   <div id="diy" class="section">
-    <h2 id="diy-title">✂️ 舊衣改造靈感庫與創意分享（1 讚 = 1 點，讚越多排越前面！）</h2>
+    <div class="section-head">
+      <h2 id="diy-title">舊衣改造工坊與創意分享（1 讚 = 1 點，讚越多排越前面）</h2>
+    </div>
     <div class="box">
       <div class="rule-note" id="diy-rule-note">
-        ❤️ <strong>按讚獎賞規則：</strong>大家覺得不錯的改造創意可按讚支持，每獲得 <strong>1 個讚，分享該創意的作者即可獲得 1 點獎勵</strong>，並依讚數由高到低排序！
+        <strong>按讚獎賞規則：</strong>大家覺得不錯的改造創意可按讚支持，每獲得 <strong>1 個讚，分享該創意的作者即可獲得 1 點獎勵</strong>，並依讚數由高到低排序。
       </div>
-      <h3 id="diy-share-title" style="margin-top:0;">💡 分享你的舊衣改造創意</h3>
+      <h3 id="diy-share-title" style="margin-top:0;">分享你的舊衣改造創意</h3>
       <form onsubmit="handleAddDiy(event)">
         <div class="form-grid">
           <div class="form-group">
@@ -327,7 +794,7 @@
             <input id="diy-in-name" type="text" required placeholder="例如：舊衛衣改短版罩衫">
           </div>
           <div class="form-group">
-            <label id="diy-lbl-diff">難度星級（1～5 星）</label>
+            <label id="diy-lbl-diff">難度星級（點選 1～5 星）</label>
             <div class="star-picker" id="add-star-picker"></div>
           </div>
           <div class="form-group">
@@ -360,47 +827,44 @@
 
   <!-- 5. 我的衣櫃 -->
   <div id="closet" class="section">
-    <h2 id="closet-title">👜 我的永續衣櫃、收藏清單與互動紀錄</h2>
+    <div class="section-head">
+      <h2 id="closet-title">我的永續衣櫃、收藏清單與互動紀錄</h2>
+    </div>
     <div class="box">
       <div id="closet-notif-banner" class="notif-banner" style="display:none;"></div>
 
       <div class="stats-row">
         <div class="stat-card">
-          <div id="st-pts-lbl">目前點數</div>
+          <div id="st-pts-lbl" style="font-size:13px; color:var(--ink-sub); font-weight:700;">目前點數</div>
           <div class="stat-num" id="st-pts">0</div>
         </div>
         <div class="stat-card">
-          <div id="st-swapped-lbl">已交換取得</div>
+          <div id="st-swapped-lbl" style="font-size:13px; color:var(--ink-sub); font-weight:700;">已交換取得</div>
           <div class="stat-num" id="st-swapped">0</div>
         </div>
         <div class="stat-card">
-          <div id="st-listed-lbl">刊登 / 已售出</div>
+          <div id="st-listed-lbl" style="font-size:13px; color:var(--ink-sub); font-weight:700;">刊登 / 已售出</div>
           <div class="stat-num" id="st-listed">0 / 0</div>
         </div>
         <div class="stat-card">
-          <div id="st-saved-lbl">預估減碳量 (kg)</div>
+          <div id="st-saved-lbl" style="font-size:13px; color:var(--ink-sub); font-weight:700;">預估減碳量 (kg)</div>
           <div class="stat-num" id="st-saved">0.0</div>
         </div>
       </div>
 
-      <!-- (1) 我刊登的物品 -->
-      <h3 id="my-listed-title">📦 我刊登的物品（未售出可編輯或取消刊登）</h3>
+      <h3 id="my-listed-title">我刊登的物品（未售出可編輯或取消刊登）</h3>
       <div id="my-listed-grid" class="mini-grid"></div>
 
-      <!-- (2) 我收藏的物品 -->
-      <h3 id="my-fav-title">⭐ 我收藏的衣物（先存起來考慮）</h3>
+      <h3 id="my-fav-title">我收藏的衣物（先存起來考慮）</h3>
       <div id="my-fav-grid" class="mini-grid"></div>
 
-      <!-- (3) 我已交換的物品 -->
-      <h3 id="my-swapped-title">🛍️ 我已交換取得的物品</h3>
+      <h3 id="my-swapped-title">我已交換取得的物品</h3>
       <div id="my-swapped-grid" class="mini-grid"></div>
 
-      <!-- 收到的議價請求 -->
-      <h3 id="offers-title">💬 收到的議價請求（買家出價 → 賣家決定是否成交）</h3>
+      <h3 id="offers-title">收到的議價請求（買家出價 → 賣家決定是否成交）</h3>
       <div id="offers-list"></div>
 
-      <!-- 個人互動紀錄與通知 -->
-      <h3 id="rec-title" style="margin-top:20px;">📜 我的個人互動紀錄與通知</h3>
+      <h3 id="rec-title" style="margin-top:22px;">我的個人互動紀錄與通知</h3>
       <ul class="record-list" id="record-list"></ul>
     </div>
   </div>
@@ -411,14 +875,14 @@
       <img id="lb-img" style="display:none;" alt="Full view">
       <div id="lb-emoji" class="lightbox-emoji" style="display:none;"></div>
       <div id="lb-caption" class="lightbox-caption"></div>
-      <button type="button" class="filter-btn" onclick="closeImageLightbox()" id="lb-close-btn">關閉看圖</button>
+      <button type="button" class="filter-btn" style="background:#FCFBF7;" onclick="closeImageLightbox()" id="lb-close-btn">關閉看圖</button>
     </div>
   </div>
 
-  <!-- 彈出小視窗 1：購買二次確認 -->
+  <!-- 彈出視窗 1：購買二次確認 -->
   <div id="buy-modal" class="modal-backdrop" onclick="if(event.target===this) closeModals()">
     <div class="modal-card">
-      <h3 id="bm-title">🛒 確認交換此衣物？</h3>
+      <h3 id="bm-title">確認交換此衣物？</h3>
       <div class="confirm-box" id="bm-body"></div>
       <div style="display:flex; gap:8px; justify-content:flex-end;">
         <button class="filter-btn" onclick="closeModals()" id="bm-cancel">取消</button>
@@ -427,10 +891,10 @@
     </div>
   </div>
 
-  <!-- 彈出小視窗 2：編輯我刊登的物品 -->
+  <!-- 彈出視窗 2：編輯我刊登的物品 -->
   <div id="edit-modal" class="modal-backdrop" onclick="if(event.target===this) closeModals()">
     <div class="modal-card">
-      <h3 id="em-title">✏️ 編輯刊登衣物</h3>
+      <h3 id="em-title">編輯刊登衣物</h3>
       <form onsubmit="saveEditedItem(event)">
         <div class="form-group">
           <label id="em-name-lbl" for="em-name">衣物名稱</label>
@@ -465,11 +929,11 @@
     </div>
   </div>
 
-  <!-- 彈出小視窗 3：商品問答 / 留言區 -->
+  <!-- 彈出視窗 3：商品問答 / 留言區 -->
   <div id="comment-modal" class="modal-backdrop" onclick="if(event.target===this) closeModals()">
     <div class="modal-card">
       <div class="modal-header-row">
-        <h3 id="cm-item-title">💬 商品問答與討論</h3>
+        <h3 id="cm-item-title">商品問答與討論</h3>
         <button type="button" class="filter-btn" onclick="closeModals()" id="cm-close-btn">關閉</button>
       </div>
       <div class="comment-list" id="cm-list"></div>
@@ -484,19 +948,19 @@
     </div>
   </div>
 
-  <!-- 彈出小視窗 4：DIY 教學步驟 -->
+  <!-- 彈出視窗 4：DIY 教學步驟 -->
   <div id="diy-modal" class="modal-backdrop" onclick="if(event.target===this) closeModals()">
     <div class="modal-card">
       <h3 id="dm-title" style="margin-bottom:10px;"></h3>
       <div id="dm-img-wrap" style="margin-bottom:10px; display:none;">
-        <img id="dm-img" style="width:100%; max-height:200px; object-fit:cover; border-radius:10px;" alt="DIY">
+        <img id="dm-img" style="width:100%; max-height:200px; object-fit:cover; border-radius:4px;" alt="DIY">
       </div>
       <div style="margin-bottom:8px;">
         <span class="tag" id="dm-tag"></span>
         <span class="owner-tag" id="dm-author"></span>
         <span class="status-tag" id="dm-pts"></span>
       </div>
-      <p id="dm-desc" style="font-size:14px; color:#555; margin:6px 0;"></p>
+      <p id="dm-desc" style="font-size:14px; color:var(--ink-sub); margin:6px 0;"></p>
       <div class="step-content" id="dm-steps"></div>
       <div style="display:flex; justify-content:flex-end;">
         <button class="btn-accept" onclick="closeModals()" id="dm-close">關閉視窗</button>
@@ -504,17 +968,17 @@
     </div>
   </div>
 
-  <!-- 彈出小視窗 5：編輯 DIY 創意 -->
+  <!-- 彈出視窗 5：編輯 DIY 創意 -->
   <div id="diy-edit-modal" class="modal-backdrop" onclick="if(event.target===this) closeModals()">
     <div class="modal-card">
-      <h3 id="dem-title" style="margin-bottom:10px;">✏️ 編輯改造創意</h3>
+      <h3 id="dem-title" style="margin-bottom:10px;">編輯改造創意</h3>
       <form onsubmit="saveEditedDiy(event)">
         <div class="form-group">
           <label id="dem-name-lbl" for="dem-name">改造作品名稱</label>
           <input id="dem-name" type="text" required>
         </div>
         <div class="form-group">
-          <label id="dem-diff-lbl">難度星級（1～5 星）</label>
+          <label id="dem-diff-lbl">難度星級（點選 1～5 星）</label>
           <div class="star-picker" id="edit-star-picker"></div>
         </div>
         <div class="form-group">
@@ -546,15 +1010,15 @@
     </div>
   </div>
 
-  <!-- 彈出小視窗 6：帳號登入 / 切換（含雙語切換與全站同步重置） -->
+  <!-- 彈出視窗 6：帳號登入 / 切換 -->
   <div id="user-modal" class="modal-backdrop">
     <div class="modal-card">
       <div class="modal-header-row">
-        <h3 id="um-title">👤 登入 ReWear 永續衣櫥</h3>
-        <button type="button" class="lang-btn" id="um-lang-btn" onclick="toggleLang()">English / 中文</button>
+        <h3 id="um-title">登入 ThreadLoop 織迴</h3>
+        <button type="button" class="lang-btn" id="um-lang-btn" onclick="toggleLang()">EN / 中文</button>
       </div>
-      <p id="um-desc" style="font-size:14px; color:#555;">
-        請輸入你的<strong>唯一帳號 ID（學號／信箱）</strong>與<strong>顯示暱稱</strong>。新帳號初始為 0 點，完成「衣櫃碳排有感檢測」即可領取 <strong>+150 pt</strong> 啟動點數！
+      <p id="um-desc" style="font-size:14px; color:var(--ink-sub);">
+        請輸入你的<strong>唯一帳號 ID（學號／信箱）</strong>與<strong>顯示暱稱</strong>。新帳號初始為 0 點，完成「衣櫃碳排有感檢測」即可領取 <strong>+150 pt</strong> 啟動點數。
       </p>
       <div class="form-group">
         <label id="um-id-lbl" for="um-id-input">唯一帳號 ID / 學號（不可與他人重複）</label>
@@ -570,7 +1034,7 @@
       </div>
 
       <div class="reset-zone">
-        <span id="reset-hint" style="font-size:12px; color:#777;">全站系統重置（需密碼）</span>
+        <span id="reset-hint" style="font-size:12px; color:var(--ink-sub);">全站系統重置（需密碼）</span>
         <button type="button" class="btn-reset-subtle" id="reset-btn" onclick="handleResetSystem()">重置全站資料</button>
       </div>
     </div>
@@ -610,7 +1074,6 @@
 
     const defaultItems = [];
 
-    // 初始 2 個舊衣改造創意皆設為 0 讚
     const defaultDiy = [
       {
         id: 101, authorId: 'user_han', stars: 2, minutes: 15, likes: 0, likedBy: [], img: '',
@@ -634,14 +1097,14 @@
 
     const ecoTips = {
       zh: [
-        '只要將其中 3 件新衣改為在 ReWear 交換二手衣，就能立刻減少約 30 公斤碳排！',
+        '只要將其中 3 件新衣改為在 ThreadLoop 交換二手衣，就能立刻減少約 30 公斤碳排！',
         '每多穿一件舊衣 9 個月，就能減少約 20%～30% 的碳足跡與水資源浪費！',
         '買衣服前先想「這件會穿超過 30 次嗎？」，能幫你避開 80% 的衝動快時尚消費！',
         '把穿不到的舊 T-shirt 改造成環保袋或居家抹布，能延長紡織品生命週期並減少垃圾焚燒碳排！',
         '洗衣時多用冷水洗滌並自然晾乾，每週可為地球省下數公斤的烘衣機電力碳排！'
       ],
       en: [
-        'Swapping just 3 new items for second-hand pieces on ReWear saves roughly 30 kg of CO₂e!',
+        'Swapping just 3 new items for second-hand pieces on ThreadLoop saves roughly 30 kg of CO₂e!',
         'Extending the active life of a garment by just 9 months reduces its carbon and water footprint by 20%–30%!',
         'Ask yourself "Will I wear this at least 30 times?" before buying to cut 80% of impulse fast-fashion waste!',
         'Upcycling an unworn tee into a tote bag keeps textiles out of landfills and saves manufacturing emissions!',
@@ -651,21 +1114,24 @@
 
     const dict = {
       zh: {
-        brand: '🌱 ReWear 永續衣櫥',
-        navMarket: '二手衣市集', navList: '上架衣物', navQuiz: '衣櫃碳排有感檢測', navDiy: '舊衣 DIY 改造', navCloset: '我的衣櫃',
-        loginPromptBtn: '👤 請先登入', langBtn: 'English / 中文',
-        heroTitle: '少買一點、多換一點，衣櫥更永續',
-        heroDesc: '實踐 SDG 12 責任消費與 SDG 13 氣候行動',
-        marketTitle: '👕 二手衣交換市集', filterLabel: '分類篩選：',
+        brand: 'ThreadLoop 織迴',
+        brandSub: 'Circular Wardrobe & Upcycle Studio',
+        heroBrand: 'ThreadLoop 織迴',
+        navMarket: '二手選物市集', navList: '上架衣物', navQuiz: '衣櫃碳排檢測', navDiy: '舊衣改造工坊', navCloset: '我的衣櫃',
+        loginPromptBtn: '👤 請先登入', langBtn: 'EN / 中文',
+        heroTitle: '少買一件新衣、多換一次循環，讓衣櫃成為減碳起點',
+        heroDesc: '以點數取代現金流通閒置衣物，把看不見的製衣碳排與水足跡轉化為日常行動。',
+        heroStamp: '✦ 新帳號完成首次碳排檢測：+150 pt\n✦ 改造創意每獲 1 讚：創作者 +1 pt',
+        marketTitle: '二手選物交換市集', filterLabel: '分類篩選：',
         fAll: '全部衣物', fTop: '上衣 / 外套', fBottom: '褲裝 / 裙裝', fAcc: '配件 / 包包',
         searchPh: '搜尋衣物或賣家...', onlyAvailLbl: '只看可交換',
-        zoomHint: '🔍 點擊看大圖', lbClose: '關閉看圖',
+        zoomHint: '點擊看大圖', lbClose: '關閉看圖',
         marketEmpty: '目前市集還沒有符合條件的衣物，快去「上架衣物」刊登吧！',
-        favSave: '☆ 收藏', favSaved: '⭐ 已收藏',
-        ownerPrefix: '上架者：', ptsCost: '開價點數', swapBtn: '直接交換', bargainBtn: '議價', commentBtn: '💬 問答',
-        swappedBtn: '✅ 已售出', minePending: '⏳ 我的刊登（待成交）',
-        listTitle: '📤 上架閒置衣物（上傳照片＋自行設定點數，成交才拿點數）',
-        ruleNote: '💡 <strong>交換與點數規則：</strong>你可以自行設定想要的交換點數並上傳真實衣物照片（若未傳照片也可從下方挑選基礎服飾圖示）；上架時<strong>不會直接發放點數</strong>，必須等到成交後才會拿到對應點數！',
+        favSave: '♡ 收藏', favSaved: '♥ 已收藏',
+        ownerPrefix: '上架者：', ptsCost: '開價點數', swapBtn: '直接交換', bargainBtn: '議價', commentBtn: '問答',
+        swappedBtn: '已售出', minePending: '我的刊登（待成交）',
+        listTitle: '上架閒置衣物（上傳照片＋自行設定點數）',
+        ruleNote: '<strong>交換與點數規則：</strong>你可以自行設定想要的交換點數並上傳真實衣物照片（若未傳照片也可從下方挑選基礎服飾圖示）；上架時<strong>不會直接發放點數</strong>，必須等到成交後才會拿到對應點數。',
         lblName: '衣物名稱', phName: '例如：卡其風衣 / 條紋襯衫',
         lblCat: '衣物類別', optTop: '上衣 / 外套', optBottom: '褲裝 / 裙裝', optAcc: '配件 / 包包',
         lblCond: '新舊程度與尺寸', phCond: '例如：9成新・M號',
@@ -674,8 +1140,21 @@
         lblPhoto: '上傳衣物照片（選填，支援手機拍照或選圖）',
         lblDesc: '衣物描述', phDesc: '簡單說明材質、穿搭特色或保存狀況...',
         btnSubmitItem: '刊登衣物（等待有人交換）',
-        quizTitle: '🌍 衣櫃碳排有感檢測——把抽象碳排變成生活感受',
-        quizRewardNote: '🎁 <strong>初次檢測獎勵：</strong>新帳號初始為 0 點，<strong>首次完成衣櫃碳排有感檢測即可獲得 +150 pt 永續啟動點數</strong>（每個帳號限領一次，測驗可重複進行）！',
+        quizTitle: '衣櫃碳排有感檢測——把抽象碳排變成生活感受',
+        sdgHtml: `
+          <h3>ThreadLoop 與聯合國永續發展目標（UN SDGs）的關聯</h3>
+          <div class="sdg-grid">
+            <div class="sdg-item">
+              <strong>SDG 12 責任消費與生產</strong>
+              透過「點數取代現金」交換閒置衣物與「舊衣 DIY 改造」，延長每一件服飾的生命週期，減少快時尚衝動購物與紡織廢棄物。
+            </div>
+            <div class="sdg-item sdg13">
+              <strong>SDG 13 氣候行動</strong>
+              將抽象的製衣碳排與耗水量轉化為開車公里數、樹木吸碳與浴缸水量等有感指標，引導從日常穿搭減少碳排放。
+            </div>
+          </div>
+        `,
+        quizRewardNote: '<strong>初次檢測獎勵：</strong>新帳號初始為 0 點，<strong>首次完成衣櫃碳排有感檢測即可獲得 +150 pt 永續啟動點數</strong>（每個帳號限領一次，測驗可重複進行）。',
         q1Text: '1. 【購買製造碳排】你平均每個月會買幾件新衣服？',
         q1O1: '0～1 件（理性購買，減少製造與運輸碳排）', q1O2: '2～4 件（偶爾逛網拍添購）', q1O3: '5 件以上（快時尚高頻購買）',
         q2Text: '2. 【沉沒碳排比例】你衣櫃裡有多少衣服「超過一年沒穿過」？',
@@ -687,11 +1166,11 @@
         q5Text: '5. 【淘汰廢棄碳排】穿不到或汰換的舊衣通常怎麼處理？',
         q5O1: '二手交換、轉送或 DIY 改造（延長生命週期）', q5O2: '投入舊衣回收箱或暫存衣櫃', q5O3: '直接當一般垃圾丟棄焚燒（產生廢棄碳排）',
         calcBtn: '看看我的衣櫃碳排量',
-        resFirstReward: '🎉 <strong>恭喜首次完成檢測！已自動發放 +150 pt 永續啟動點數到你的帳戶！</strong>',
-        resAlreadyRewarded: '✅ 你已領取過首次檢測獎勵（+150 pt），歡迎隨時重新檢視衣櫃足跡！',
-        diyTitle: '✂️ 舊衣改造靈感庫與創意分享（1 讚 = 1 點，讚越多排越前面！）',
-        diyRuleNote: '❤️ <strong>按讚獎賞規則：</strong>大家覺得不錯的改造創意可按讚支持，每獲得 <strong>1 個讚，分享該創意的作者即可獲得 1 點獎勵</strong>，並依讚數由高到低排序！',
-        diyShareTitle: '💡 分享你的舊衣改造創意',
+        resFirstReward: '<strong>恭喜首次完成檢測！已自動發放 +150 pt 永續啟動點數到你的帳戶！</strong>',
+        resAlreadyRewarded: '你已領取過首次檢測獎勵（+150 pt），歡迎隨時重新檢視衣櫃足跡！',
+        diyTitle: '舊衣改造工坊與創意分享（1 讚 = 1 點，讚越多排越前面）',
+        diyRuleNote: '<strong>按讚獎賞規則：</strong>大家覺得不錯的改造創意可按讚支持，每獲得 <strong>1 個讚，分享該創意的作者即可獲得 1 點獎勵</strong>，並依讚數由高到低排序。',
+        diyShareTitle: '分享你的舊衣改造創意',
         diyLblName: '改造作品名稱', diyPhName: '例如：舊衛衣改短版罩衫',
         diyLblDiff: '難度星級（點選 1～5 星）',
         starText: (n) => `${n} 星難度`,
@@ -703,60 +1182,60 @@
         diyBtnSubmit: '發布我的改造創意',
         diyAuthorPrefix: '分享者：',
         diyEarnedText: (pts) => `創作者已獲點數：${pts} pt（1 讚 = 1 pt）`,
-        likeBtn: '👍 讚', likedBtn: '❤️ 已讚', viewStepBtn: '查看教學步驟',
-        editDiyBtn: '✏️ 編輯', delDiyBtn: '🗑️ 刪除',
+        likeBtn: '讚', likedBtn: '已讚', viewStepBtn: '查看教學步驟',
+        editDiyBtn: '編輯', delDiyBtn: '刪除',
         delDiyConfirm: (name) => `確定要刪除改造創意「${name}」嗎？刪除後無法復原。`,
-        demTitle: '✏️ 編輯改造創意', demNameLbl: '改造作品名稱', demDiffLbl: '難度星級（點選 1～5 星）',
+        demTitle: '編輯改造創意', demNameLbl: '改造作品名稱', demDiffLbl: '難度星級（點選 1～5 星）',
         demTimeLbl: '預計用時', demTimePre: '預計用時', demTimeUnit: '分鐘',
         demPhotoLbl: '更換改造照片（不選則保留原圖）', demDescLbl: '改造靈感簡介', demStepsLbl: '詳細製作步驟',
         demCancel: '取消', demSave: '儲存修改',
         dmClose: '關閉視窗',
         diyAddedAlert: (name) => `已發布改造創意「${name}」！當其他同學幫你按讚時，你將自動獲得 1 讚 = 1 點獎勵！`,
-        closetTitle: '👜 我的永續衣櫃、收藏清單與互動紀錄',
+        closetTitle: '我的永續衣櫃、收藏清單與互動紀錄',
         stPtsLbl: '目前點數', stSwappedLbl: '已交換取得', stListedLbl: '刊登 / 已售出', stSavedLbl: '預估減碳量 (kg)',
-        myListedTitle: '📦 我刊登的物品（未售出可編輯或取消刊登）',
+        myListedTitle: '我刊登的物品（未售出可編輯或取消刊登）',
         noMyListed: '你目前還沒有刊登任何衣物，快去「上架衣物」發布吧！',
-        editBtn: '✏️ 編輯商品', cancelListBtn: '取消刊登', soldDoneTag: '已成交售出',
+        editBtn: '編輯商品', cancelListBtn: '取消刊登', soldDoneTag: '已成交售出',
         cancelListConfirm: (name) => `確定要取消刊登「${name}」嗎？`,
         cancelListDone: (name) => `已取消刊登「${name}」。`,
-        myFavTitle: '⭐ 我收藏的衣物（先存起來考慮）',
-        noMyFav: '你目前還沒有收藏任何衣物，在市集點擊右上角「☆ 收藏」即可加入！',
+        myFavTitle: '我收藏的衣物（先存起來考慮）',
+        noMyFav: '你目前還沒有收藏任何衣物，在市集點擊「♡ 收藏」即可加入！',
         backMarketBtn: '返回市集', unfavBtn: '取消收藏',
-        mySwappedTitle: '🛍️ 我已交換取得的物品',
+        mySwappedTitle: '我已交換取得的物品',
         noMySwapped: '你目前還沒有交換取得任何衣物。',
-        offersTitle: '💬 收到的議價請求（買家出價 → 賣家決定是否成交）',
+        offersTitle: '收到的議價請求（買家出價 → 賣家決定是否成交）',
         noOffers: '目前尚未收到針對你上架衣物的議價請求。',
         acceptBtn: '接受議價並成交', rejectBtn: '拒絕',
         rejectAlert: '已拒絕此議價請求，並已通知出價的買家。',
         buyerNotEnoughAlert: (buyerName) => `買家「${buyerName}」目前點數不足，無法完成此次議價成交！`,
-        notifBannerText: (count) => `🔔 你有 <strong>${count}</strong> 則新的衣物留言、回覆或議價通知！`,
-        recTitle: '📜 我的個人互動紀錄與通知', noRec: '尚無與你相關的互動紀錄。',
-        bmTitle: '🛒 確認交換此衣物？',
+        notifBannerText: (count) => `你有 <strong>${count}</strong> 則新的衣物留言、回覆或議價通知！`,
+        recTitle: '我的個人互動紀錄與通知', noRec: '尚無與你相關的互動紀錄。',
+        bmTitle: '確認交換此衣物？',
         bmBody: (name, seller, cost, curr, after) => `
           <div><strong>商品名稱：</strong>${name}</div>
           <div><strong>上架賣家：</strong>${seller}</div>
-          <div><strong>所需點數：</strong><span style="color:#e65100; font-weight:bold;">${cost} pt</span></div>
-          <hr style="border:none; border-top:1px solid #ddd; margin:8px 0;">
+          <div><strong>所需點數：</strong><span style="color:#C85A32; font-weight:bold;">${cost} pt</span></div>
+          <hr style="border:none; border-top:1px solid #D6D0C2; margin:8px 0;">
           <div><strong>你目前點數：</strong>${curr} pt</div>
           <div><strong>交換後剩餘點數：</strong><strong>${after} pt</strong></div>
         `,
         bmCancel: '取消', bmConfirm: '確認扣除點數並交換',
-        emTitle: '✏️ 編輯刊登衣物', emNameLbl: '衣物名稱', emCondLbl: '新舊程度與尺寸',
+        emTitle: '編輯刊登衣物', emNameLbl: '衣物名稱', emCondLbl: '新舊程度與尺寸',
         emPtsLbl: '交換點數', emIconLbl: '更換基礎圖示（無照片時顯示）', emPhotoLbl: '更換衣物照片（不選則保留原圖）', emDescLbl: '衣物描述',
         emCancel: '取消', emSave: '儲存修改',
-        cmHeader: (name) => `💬 「${name}」問答討論`,
+        cmHeader: (name) => `「${name}」問答討論`,
         cmClose: '關閉', cmPh: '詢問衣況、尺寸或面交時間...', cmSend: '送出留言',
         cmEmpty: '目前還沒有留言，歡迎在下方發問或回覆！',
         replyBtn: '回覆', replyingTo: (nick) => `正在回覆 @${nick}`, clearReplyBtn: '取消對象',
-        umTitle: '👤 登入 ReWear 永續衣櫥',
-        umDesc: '請輸入你的<strong>唯一帳號 ID（學號／信箱）</strong>與<strong>顯示暱稱</strong>。新帳號初始為 0 點，完成「衣櫃碳排有感檢測」即可領取 <strong>+150 pt</strong> 啟動點數！',
+        umTitle: '登入 ThreadLoop 織迴',
+        umDesc: '請輸入你的<strong>唯一帳號 ID（學號／信箱）</strong>與<strong>顯示暱稱</strong>。新帳號初始為 0 點，完成「衣櫃碳排檢測」即可領取 <strong>+150 pt</strong> 啟動點數。',
         umIdLbl: '唯一帳號 ID / 學號（不可與他人重複）', umIdPh: '例如：s112001 或 green_01',
         umNameLbl: '顯示暱稱', umNamePh: '例如：小綠',
         umCancel: '取消', umSave: '確認登入',
         resetHint: '全站系統重置（需密碼）', resetBtn: '重置全站資料',
         resetPassPrompt: '請輸入全站系統重置密碼：',
         resetWrongPass: '密碼錯誤，已取消重置。',
-        resetConfirmText: '⚠️ 確定要清空全站所有使用者與雲端資料並同步重置嗎？此動作無法復原！',
+        resetConfirmText: '確定要清空全站所有使用者與雲端資料並同步重置嗎？此動作無法復原！',
         resetDoneAlert: '全站系統已重置完成，所有裝置連線時將同步恢復為全新初始狀態。',
         remoteResetAlert: '系統管理員已重置全站資料，畫面已同步恢復為全新狀態，請重新登入！',
         needLoginAlert: '請先輸入帳號 ID 與暱稱完成登入！',
@@ -765,7 +1244,7 @@
         bargainInvalid: '請輸入大於 0 的有效點數！',
         bargainSent: (name, offerPts) => `已對「${name}」提出 ${offerPts} pt 的議價請求，並已通知賣家！`,
         swapOk: (name, cost, rem) => `成交交換！「${name}」扣除 ${cost} pt，剩餘點數：${rem} pt。`,
-        swapNoPts: '點數不足，無法交換！你可以先完成「衣櫃碳排有感檢測」領取 150 點，或先使用「議價」出價。',
+        swapNoPts: '點數不足，無法交換！你可以先完成「衣櫃碳排檢測」領取 150 點，或先使用「議價」出價。',
         listOk: (name, pts) => `已刊登「${name}」（設定 ${pts} pt）。有人交換或接受議價成交後才會獲得點數！`,
         acceptedOk: (name, pts, rem) => `議價成交！「${name}」以 ${pts} pt 成交，你已獲得 +${pts} pt（目前點數：${rem} pt）！`,
         logList: (name, pts) => `[我刊登了] 「${name}」（開價 ${pts} pt）`,
@@ -781,21 +1260,24 @@
         logQuiz: () => `[完成檢測] 首次完成衣櫃碳排有感檢測，獲得 +150 pt`
       },
       en: {
-        brand: '🌱 ReWear Sustainable Closet',
-        navMarket: 'Swap Market', navList: 'List Item', navQuiz: 'Carbon Feel Quiz', navDiy: 'DIY Upcycle', navCloset: 'My Closet',
-        loginPromptBtn: '👤 Sign In', langBtn: '中文 / English',
-        heroTitle: 'Buy Less, Swap More, Keep Your Closet Core',
-        heroDesc: 'Driving SDG 12 Responsible Consumption & SDG 13 Climate Action',
-        marketTitle: '👕 Second-Hand Swap Market', filterLabel: 'Filter:',
+        brand: 'ThreadLoop',
+        brandSub: 'Circular Wardrobe & Upcycle Studio',
+        heroBrand: 'ThreadLoop',
+        navMarket: 'Swap Market', navList: 'List Item', navQuiz: 'Carbon Checkup', navDiy: 'Upcycle Studio', navCloset: 'My Ledger',
+        loginPromptBtn: '👤 Sign In', langBtn: '中文 / EN',
+        heroTitle: 'Buy Less, Swap More, Give Every Garment a Second Life',
+        heroDesc: 'Circulate idle clothes with points over cash, and turn invisible water & carbon footprints into tangible action.',
+        heroStamp: '✦ First Carbon Checkup Bonus: +150 pt\n✦ DIY Upcycle Studio: 1 Like = +1 pt',
+        marketTitle: 'Curated Second-Hand Swap Market', filterLabel: 'Category:',
         fAll: 'All Items', fTop: 'Tops & Outerwear', fBottom: 'Pants & Skirts', fAcc: 'Bags & Accessories',
         searchPh: 'Search item or seller...', onlyAvailLbl: 'Available only',
-        zoomHint: '🔍 Click to zoom', lbClose: 'Close Photo',
+        zoomHint: 'Click to zoom', lbClose: 'Close Photo',
         marketEmpty: 'No matching items yet. Head to "List Item" to post!',
-        favSave: '☆ Save', favSaved: '⭐ Saved',
-        ownerPrefix: 'Seller: ', ptsCost: 'Asking Points', swapBtn: 'Swap Now', bargainBtn: 'Bargain', commentBtn: '💬 Q&A',
-        swappedBtn: '✅ Sold', minePending: '⏳ My Listing (Pending)',
-        listTitle: '📤 List Unused Clothes (Photo Upload + Set Points)',
-        ruleNote: '💡 <strong>Swap & Point Rule:</strong> Upload real photos or pick a basic icon below, then set your asking points. No points are granted at listing—you earn points only when swapped!',
+        favSave: '♡ Save', favSaved: '♥ Saved',
+        ownerPrefix: 'Seller: ', ptsCost: 'Asking Points', swapBtn: 'Swap Now', bargainBtn: 'Bargain', commentBtn: 'Q&A',
+        swappedBtn: 'Sold', minePending: 'My Listing (Pending)',
+        listTitle: 'List Unused Clothes (Photo Upload + Set Points)',
+        ruleNote: '<strong>Swap & Point Rule:</strong> Upload real photos or pick a basic icon below, then set your asking points. No points are granted at listing—you earn points only when swapped.',
         lblName: 'Item Name', phName: 'e.g., Khaki Trench Coat / Striped Shirt',
         lblCat: 'Category', optTop: 'Tops & Outerwear', optBottom: 'Pants & Skirts', optAcc: 'Bags & Accessories',
         lblCond: 'Condition & Size', phCond: 'e.g., 90% New · Size M',
@@ -804,8 +1286,21 @@
         lblPhoto: 'Upload Item Photo (Optional)',
         lblDesc: 'Description', phDesc: 'Share fabric, styling notes, or condition...',
         btnSubmitItem: 'List Item (Wait for Swap)',
-        quizTitle: '🌍 Closet Carbon Feel Check: Making Carbon Tangible',
-        quizRewardNote: '🎁 <strong>First-Time Quiz Bonus:</strong> New accounts start at 0 pt. <strong>Complete your first Carbon Feel Check to earn +150 pt</strong> (once per account; quiz can be retaken anytime)!',
+        quizTitle: 'Closet Carbon Checkup: Making Carbon Tangible',
+        sdgHtml: `
+          <h3>How ThreadLoop Connects to the UN SDGs</h3>
+          <div class="sdg-grid">
+            <div class="sdg-item">
+              <strong>SDG 12 · Responsible Consumption & Production</strong>
+              Replaces cash with points to swap idle clothes and rewards DIY upcycling, extending garment lifespans and cutting textile waste.
+            </div>
+            <div class="sdg-item sdg13">
+              <strong>SDG 13 · Climate Action</strong>
+              Translates abstract garment CO₂ and water footprints into everyday comparisons—driving km, trees needed, and bathtubs—to inspire low-carbon habits.
+            </div>
+          </div>
+        `,
+        quizRewardNote: '<strong>First-Time Quiz Bonus:</strong> New accounts start at 0 pt. <strong>Complete your first Carbon Checkup to earn +150 pt</strong> (once per account; quiz can be retaken anytime).',
         q1Text: '1. [Manufacturing & Shipping] How many new clothes do you buy per month?',
         q1O1: '0–1 item (Mindful buying, lower manufacturing emissions)', q1O2: '2–4 items (Occasional shopping)', q1O3: '5+ items (Heavy fast-fashion buying)',
         q2Text: '2. [Sunk Closet Emissions] What share of your closet has gone unworn for over a year?',
@@ -817,11 +1312,11 @@
         q5Text: '5. [End-of-Life Disposal] What happens to clothes you no longer wear?',
         q5O1: 'Swap, pass on, or DIY upcycle (Extend lifespan)', q5O2: 'Donation bin or keep stored', q5O3: 'Throw into general trash for incineration',
         calcBtn: 'See My Closet Carbon',
-        resFirstReward: '🎉 <strong>First test completed! +150 pt starter bonus has been credited to your account!</strong>',
-        resAlreadyRewarded: '✅ You have already claimed the one-time +150 pt starter bonus. Feel free to retake anytime!',
-        diyTitle: '✂️ DIY Upcycle Lab & Idea Sharing (1 Like = 1 pt, Top Likes First!)',
-        diyRuleNote: '❤️ <strong>Like Reward Rule:</strong> Every <strong>1 like awards 1 point to the idea creator</strong>. Cards show points earned and sort automatically from highest to lowest likes!',
-        diyShareTitle: '💡 Share Your DIY Upcycle Idea',
+        resFirstReward: '<strong>First test completed! +150 pt starter bonus has been credited to your account!</strong>',
+        resAlreadyRewarded: 'You have already claimed the one-time +150 pt starter bonus. Feel free to retake anytime!',
+        diyTitle: 'Upcycle Studio & Idea Sharing (1 Like = 1 pt, Top Likes First)',
+        diyRuleNote: '<strong>Like Reward Rule:</strong> Every <strong>1 like awards 1 point to the idea creator</strong>. Cards show points earned and sort automatically from highest to lowest likes.',
+        diyShareTitle: 'Share Your DIY Upcycle Idea',
         diyLblName: 'Upcycle Project Title', diyPhName: 'e.g., Hoodie into a Cropped Cardigan',
         diyLblDiff: 'Difficulty (1–5 Stars)',
         starText: (n) => `${n}-Star Difficulty`,
@@ -833,60 +1328,60 @@
         diyBtnSubmit: 'Publish DIY Idea',
         diyAuthorPrefix: 'Creator: ',
         diyEarnedText: (pts) => `Creator Earned: ${pts} pt (1 Like = 1 pt)`,
-        likeBtn: '👍 Like', likedBtn: '❤️ Liked', viewStepBtn: 'View Steps',
-        editDiyBtn: '✏️ Edit', delDiyBtn: '🗑️ Delete',
+        likeBtn: 'Like', likedBtn: 'Liked', viewStepBtn: 'View Steps',
+        editDiyBtn: 'Edit', delDiyBtn: 'Delete',
         delDiyConfirm: (name) => `Delete DIY idea "${name}"? This cannot be undone.`,
-        demTitle: '✏️ Edit DIY Idea', demNameLbl: 'Upcycle Project Title', demDiffLbl: 'Difficulty (1–5 Stars)',
+        demTitle: 'Edit DIY Idea', demNameLbl: 'Upcycle Project Title', demDiffLbl: 'Difficulty (1–5 Stars)',
         demTimeLbl: 'Est. Time', demTimePre: 'Est. Time:', demTimeUnit: 'mins',
         demPhotoLbl: 'Replace Photo (Leave blank to keep current)', demDescLbl: 'Idea Summary', demStepsLbl: 'Step-by-Step Guide',
         demCancel: 'Cancel', demSave: 'Save Changes',
         dmClose: 'Close',
         diyAddedAlert: (name) => `Published DIY idea "${name}"! You will earn +1 pt for every like from peers.`,
-        closetTitle: '👜 My Sustainable Closet, Saved Items & Activity',
+        closetTitle: 'My Wardrobe Ledger, Saved Items & Activity',
         stPtsLbl: 'Points Balance', stSwappedLbl: 'Items Swapped In', stListedLbl: 'Listed / Sold', stSavedLbl: 'Est. CO₂ Saved (kg)',
-        myListedTitle: '📦 My Listed Items (Edit or Unlist Before Sold)',
+        myListedTitle: 'My Listed Items (Edit or Unlist Before Sold)',
         noMyListed: 'You have not listed any items yet.',
-        editBtn: '✏️ Edit Item', cancelListBtn: 'Unlist', soldDoneTag: 'Sold',
+        editBtn: 'Edit Item', cancelListBtn: 'Unlist', soldDoneTag: 'Sold',
         cancelListConfirm: (name) => `Unlist "${name}" from the market?`,
         cancelListDone: (name) => `Unlisted "${name}".`,
-        myFavTitle: '⭐ My Saved Items (Wishlist)',
-        noMyFav: 'You have not saved any items yet. Click "☆ Save" on any item in the market!',
+        myFavTitle: 'My Saved Items (Wishlist)',
+        noMyFav: 'You have not saved any items yet. Click "♡ Save" on any item in the market!',
         backMarketBtn: 'Back to Market', unfavBtn: 'Remove',
-        mySwappedTitle: '🛍️ Items I Swapped In',
+        mySwappedTitle: 'Items I Swapped In',
         noMySwapped: 'You have not swapped in any items yet.',
-        offersTitle: '💬 Incoming Bargain Offers (Buyer Offer → Seller Decides)',
+        offersTitle: 'Incoming Bargain Offers (Buyer Offer → Seller Decides)',
         noOffers: 'No incoming bargain offers on your listed items yet.',
         acceptBtn: 'Accept & Complete', rejectBtn: 'Decline',
         rejectAlert: 'Bargain offer declined and buyer has been notified.',
         buyerNotEnoughAlert: (buyerName) => `Buyer "${buyerName}" does not have enough points to complete this deal.`,
-        notifBannerText: (count) => `🔔 You have <strong>${count}</strong> new Q&A or bargain notification(s)!`,
-        recTitle: '📜 My Personal Activity Log & Notifications', noRec: 'No personal activity yet.',
-        bmTitle: '🛒 Confirm Swap Purchase?',
+        notifBannerText: (count) => `You have <strong>${count}</strong> new Q&A or bargain notification(s)!`,
+        recTitle: 'My Personal Activity Log & Notifications', noRec: 'No personal activity yet.',
+        bmTitle: 'Confirm Swap Purchase?',
         bmBody: (name, seller, cost, curr, after) => `
           <div><strong>Item:</strong> ${name}</div>
           <div><strong>Seller:</strong> ${seller}</div>
-          <div><strong>Cost:</strong> <span style="color:#e65100; font-weight:bold;">${cost} pt</span></div>
-          <hr style="border:none; border-top:1px solid #ddd; margin:8px 0;">
+          <div><strong>Cost:</strong> <span style="color:#C85A32; font-weight:bold;">${cost} pt</span></div>
+          <hr style="border:none; border-top:1px solid #D6D0C2; margin:8px 0;">
           <div><strong>Current Balance:</strong> ${curr} pt</div>
           <div><strong>Balance After Swap:</strong> <strong>${after} pt</strong></div>
         `,
         bmCancel: 'Cancel', bmConfirm: 'Confirm & Swap',
-        emTitle: '✏️ Edit Listed Item', emNameLbl: 'Item Name', emCondLbl: 'Condition & Size',
+        emTitle: 'Edit Listed Item', emNameLbl: 'Item Name', emCondLbl: 'Condition & Size',
         emPtsLbl: 'Asking Points', emIconLbl: 'Change Basic Icon (Shown if no photo)', emPhotoLbl: 'Replace Photo (Leave blank to keep current)', emDescLbl: 'Description',
         emCancel: 'Cancel', emSave: 'Save Changes',
-        cmHeader: (name) => `💬 Q&A for "${name}"`,
+        cmHeader: (name) => `Q&A for "${name}"`,
         cmClose: 'Close', cmPh: 'Ask about size, condition, or meetup...', cmSend: 'Post',
         cmEmpty: 'No comments yet. Ask a question or leave a note below!',
         replyBtn: 'Reply', replyingTo: (nick) => `Replying to @${nick}`, clearReplyBtn: 'Clear',
-        umTitle: '👤 Sign In to ReWear',
-        umDesc: 'Enter your <strong>Unique Account ID (Student ID / Email)</strong> and <strong>Display Name</strong>. New accounts start at 0 pt—complete the Carbon Feel Check to earn <strong>+150 pt</strong>!',
+        umTitle: 'Sign In to ThreadLoop',
+        umDesc: 'Enter your <strong>Unique Account ID (Student ID / Email)</strong> and <strong>Display Name</strong>. New accounts start at 0 pt—complete the Carbon Checkup to earn <strong>+150 pt</strong>.',
         umIdLbl: 'Unique Account ID / Student ID', umIdPh: 'e.g., s112001 or green_01',
         umNameLbl: 'Display Nickname', umNamePh: 'e.g., Chloe',
         umCancel: 'Cancel', umSave: 'Sign In',
         resetHint: 'Site-Wide Reset (Passcode Required)', resetBtn: 'Reset Entire Site',
         resetPassPrompt: 'Enter site-wide reset passcode:',
         resetWrongPass: 'Incorrect passcode. Reset cancelled.',
-        resetConfirmText: '⚠️ Reset ALL users and cloud data across the entire site? This cannot be undone!',
+        resetConfirmText: 'Reset ALL users and cloud data across the entire site? This cannot be undone!',
         resetDoneAlert: 'Site-wide reset complete. All connected devices will sync to the fresh state.',
         remoteResetAlert: 'The administrator has reset the entire site. Your session has been refreshed—please sign in again!',
         needLoginAlert: 'Please sign in with your Unique Account ID and Nickname first!',
@@ -895,7 +1390,7 @@
         bargainInvalid: 'Please enter a valid number greater than 0!',
         bargainSent: (name, offerPts) => `Bargain offer of ${offerPts} pts sent for "${name}", and seller has been notified!`,
         swapOk: (name, cost, rem) => `Swap complete! Used ${cost} pts for "${name}". Remaining: ${rem} pts.`,
-        swapNoPts: 'Not enough points to swap! Complete the Carbon Feel Check for +150 pt or make a lower bargain offer.',
+        swapNoPts: 'Not enough points to swap! Complete the Carbon Checkup for +150 pt or make a lower bargain offer.',
         listOk: (name, pts) => `Listed "${name}" at ${pts} pts. Points are credited once swapped!`,
         acceptedOk: (name, pts, rem) => `Deal closed! "${name}" swapped at ${pts} pts; you earned +${pts} pts (Balance: ${rem} pts).`,
         logList: (name, pts) => `[I Listed] "${name}" (${pts} pts)`,
@@ -908,7 +1403,7 @@
         logCommentReceived: (sender, name, text) => `[Q&A Alert] ${sender} posted on "${name}": "${text}"`,
         logILiked: (author, name) => `[I Liked] ${author}'s DIY idea "${name}" (+1 pt to creator)`,
         logGotLiked: (liker, name) => `[Received Like] ${liker} liked my DIY idea "${name}" (+1 pt)`,
-        logQuiz: () => `[Quiz Bonus] Completed first Closet Carbon Feel Check (+150 pt)`
+        logQuiz: () => `[Quiz Bonus] Completed first Closet Carbon Checkup (+150 pt)`
       }
     };
 
@@ -992,7 +1487,6 @@
       }
     }
 
-    // 雲端同步（含全站版本號 resetVersion 比對與帳號點數/測驗領取狀態安全合併）
     async function syncFromCloud() {
       try {
         const res = await fetch(`${CLOUD_BASE_URL}/rewear_data.json`);
@@ -1060,7 +1554,6 @@
       }
     }
 
-    // 密碼保護全站同步重置
     async function handleResetSystem() {
       const t = dict[state.lang];
       const pass = prompt(t.resetPassPrompt);
@@ -1112,11 +1605,8 @@
     }
 
     function selectBasicIcon(icon, mode) {
-      if (mode === 'add') {
-        selectedAddIcon = selectedAddIcon === icon ? '' : icon;
-      } else {
-        selectedEditIcon = icon;
-      }
+      if (mode === 'add') selectedAddIcon = selectedAddIcon === icon ? '' : icon;
+      else selectedEditIcon = icon;
       renderIconPickers();
     }
 
@@ -1128,7 +1618,6 @@
           <button type="button" class="star-btn ${n <= selectedAddStars ? 'active' : ''}" onclick="setStarRating(${n}, 'add')">${n <= selectedAddStars ? '★' : '☆'}</button>
         `).join('') + `<span class="star-label">${t.starText(selectedAddStars)}</span>`;
       }
-
       const editStarBox = document.getElementById('edit-star-picker');
       if (editStarBox) {
         editStarBox.innerHTML = [1, 2, 3, 4, 5].map(n => `
@@ -1270,11 +1759,7 @@
 
       document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
       const navMap = {
-        'market': 'nav-market',
-        'list-item': 'nav-list',
-        'quiz': 'nav-quiz',
-        'diy': 'nav-diy',
-        'closet': 'nav-closet'
+        'market': 'nav-market', 'list-item': 'nav-list', 'quiz': 'nav-quiz', 'diy': 'nav-diy', 'closet': 'nav-closet'
       };
       const activeNav = document.getElementById(navMap[targetId]);
       if (activeNav) activeNav.classList.add('active');
@@ -1327,11 +1812,8 @@
       if (!requireLogin()) return;
       const userRec = ensureUserRecord(currentAccount.id, currentAccount.name);
       const idx = userRec.favorites.indexOf(itemId);
-      if (idx === -1) {
-        userRec.favorites.push(itemId);
-      } else {
-        userRec.favorites.splice(idx, 1);
-      }
+      if (idx === -1) userRec.favorites.push(itemId);
+      else userRec.favorites.splice(idx, 1);
       await persistState();
       renderAll();
     }
@@ -1398,7 +1880,7 @@
       const listEl = document.getElementById('cm-list');
       const comments = Array.isArray(item.comments) ? item.comments : [];
       if (!comments.length) {
-        listEl.innerHTML = `<div style="color:#777; font-size:13px; text-align:center; padding:16px 0;">${t.cmEmpty}</div>`;
+        listEl.innerHTML = `<div style="color:var(--ink-sub); font-size:13px; text-align:center; padding:16px 0;">${t.cmEmpty}</div>`;
       } else {
         listEl.innerHTML = comments.map(c => {
           const isSeller = c.userId === item.ownerId;
@@ -1465,6 +1947,7 @@
       renderAll();
     }
 
+    /* 剪貼簿／明信片感市集渲染 */
     function renderMarket() {
       const t = dict[state.lang];
       const grid = document.getElementById('item-grid');
@@ -1493,11 +1976,12 @@
         return;
       }
 
-      grid.innerHTML = filtered.map(it => {
+      grid.innerHTML = filtered.map((it, idx) => {
         const info = it[state.lang] || it.zh;
         const isMine = currentAccount && it.ownerId === currentAccount.id;
         const isSaved = favIds.includes(it.id);
         const commentCount = Array.isArray(it.comments) ? it.comments.length : 0;
+        const serialNum = `#${String(idx + 1).padStart(2, '0')}`;
 
         let actionArea = '';
         if (it.status === 'swapped') {
@@ -1530,13 +2014,14 @@
           : '';
 
         return `
-          <div id="market-card-${it.id}" class="card ${it.status === 'swapped' ? 'sold-card' : ''}">
-            <div class="card-img" onclick="openImageLightbox(${it.id})">
+          <div id="market-card-${it.id}" class="scrap-card ${it.status === 'swapped' ? 'sold-card' : ''}">
+            <span class="scrap-badge-num">${serialNum}</span>
+            <div class="scrap-photo-frame" onclick="openImageLightbox(${it.id})">
               ${mediaHtml}
               <span class="zoom-hint">${t.zoomHint}</span>
               ${favBtnHtml}
             </div>
-            <div class="card-body">
+            <div class="scrap-body">
               <div>
                 <span class="tag">${info.catName}</span>
                 <span class="tag">${info.cond}</span>
@@ -1588,9 +2073,7 @@
       }
 
       addUserPoints(currentAccount.id, -item.pts, currentAccount.name);
-      if (item.ownerId) {
-        addUserPoints(item.ownerId, item.pts, item.ownerName);
-      }
+      if (item.ownerId) addUserPoints(item.ownerId, item.pts, item.ownerName);
       item.status = 'swapped';
       item.swappedById = currentAccount.id;
       item.swappedByName = currentAccount.name;
@@ -1639,9 +2122,7 @@
         offerPts
       });
 
-      if (item.ownerId) {
-        addUnreadNotification(item.ownerId, item.ownerName);
-      }
+      if (item.ownerId) addUnreadNotification(item.ownerId, item.ownerName);
 
       state.logs.unshift({
         type: 'bargain_sent',
@@ -1798,7 +2279,6 @@
       renderAll();
     }
 
-    // DIY 發布、編輯、刪除（支援 1-5 星難度與預計用時 ___ 分鐘）
     async function handleAddDiy(e) {
       e.preventDefault();
       if (!requireLogin()) return;
@@ -1975,7 +2455,7 @@
         const isLiked = currentAccount && Array.isArray(p.likedBy) && p.likedBy.includes(currentAccount.id);
         const isSelfPost = currentAccount && p.authorId === currentAccount.id;
         const earnedPts = p.likes * 1;
-        const rankBadge = index === 0 ? '🏆 TOP 1 · ' : '';
+        const rankBadge = index === 0 ? 'TOP 1 · ' : '';
         const thumbHtml = p.img ? `<img class="diy-thumb" src="${p.img}" alt="${info.name}">` : '';
         const ownerBtns = isSelfPost
           ? `
@@ -1990,11 +2470,11 @@
             <div class="diy-info">
               <div>
                 <span class="tag">${rankBadge}${formatDifficultyBadge(p)}</span>
-                <span class="tag">${t.diyAuthorPrefix}${info.author}</span>
+                <span class="owner-tag">${t.diyAuthorPrefix}${info.author}</span>
               </div>
               <h3>${info.name}</h3>
               <p>${info.desc}</p>
-              <div class="diy-meta">👍 ${p.likes} ｜ ${t.diyEarnedText(earnedPts)}</div>
+              <div class="diy-meta">♥ ${p.likes} ｜ ${t.diyEarnedText(earnedPts)}</div>
             </div>
             <div class="diy-actions">
               <div class="diy-btn-row">
@@ -2102,11 +2582,11 @@
 
       let levelBadge = '';
       if (totalCarbon <= 180) {
-        levelBadge = state.lang === 'zh' ? '🌱 低碳慢時尚守護者' : '🌱 Low-Carbon Slow Fashion Guardian';
+        levelBadge = state.lang === 'zh' ? '低碳慢時尚守護者' : 'Low-Carbon Slow Fashion Guardian';
       } else if (totalCarbon <= 450) {
-        levelBadge = state.lang === 'zh' ? '🌿 轉型中的永續實踐家' : '🌿 Growing Sustainable Pratitioner';
+        levelBadge = state.lang === 'zh' ? '轉型中的永續實踐家' : 'Growing Sustainable Practitioner';
       } else {
-        levelBadge = state.lang === 'zh' ? '🔥 高碳衣櫃警訊（急需以換代買！）' : '🔥 High-Carbon Closet Alert (Time to Swap!)';
+        levelBadge = state.lang === 'zh' ? '高碳衣櫃警訊（建議以換代買）' : 'High-Carbon Closet Alert (Time to Swap)';
       }
 
       const tipsList = ecoTips[state.lang];
@@ -2126,9 +2606,9 @@
           });
           await persistState();
           renderAll();
-          rewardNote = `<p style="color:#1b5e20; margin-top:10px;">${t.resFirstReward}</p>`;
+          rewardNote = `<p style="color:var(--forest); margin-top:10px;">${t.resFirstReward}</p>`;
         } else {
-          rewardNote = `<p style="color:#2e7d32; font-size:13px; margin-top:10px;">${t.resAlreadyRewarded}</p>`;
+          rewardNote = `<p style="color:var(--ink-sub); font-size:13px; margin-top:10px;">${t.resAlreadyRewarded}</p>`;
         }
       }
 
@@ -2138,59 +2618,59 @@
       if (state.lang === 'zh') {
         resBox.innerHTML = `
           <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-            <h3 style="margin:0;">📊 你的衣櫃碳排有感報告</h3>
+            <h3 style="margin:0;">你的衣櫃碳排有感報告</h3>
             <span class="status-tag">${levelBadge}</span>
           </div>
           <div class="feel-grid">
             <div class="feel-card">
               <div class="feel-title">年度衣櫃總碳排</div>
               <div class="feel-val">${totalCarbon.toLocaleString()} kg CO₂e</div>
-              <div class="feel-sub">🚗 相當於開車行駛約 <strong>${driveKm.toLocaleString()} 公里</strong></div>
+              <div class="feel-sub">相當於開車行駛約 <strong>${driveKm.toLocaleString()} 公里</strong></div>
             </div>
             <div class="feel-card">
               <div class="feel-title">閒置衣物「沉沒碳排」</div>
               <div class="feel-val">${sunkCarbon.toLocaleString()} kg CO₂e</div>
-              <div class="feel-sub">🧥 掛在衣櫃沒穿，卻白白消耗了 <strong>${treesNeeded} 棵樹</strong> 一年的吸碳量</div>
+              <div class="feel-sub">掛在衣櫃沒穿，卻白白消耗了 <strong>${treesNeeded} 棵樹</strong> 一年的吸碳量</div>
             </div>
             <div class="feel-card">
               <div class="feel-title">製衣與日常耗水足跡</div>
               <div class="feel-val">${waterLiters.toLocaleString()} 公升</div>
-              <div class="feel-sub">🛁 相當於放滿 <strong>${bathsCount.toLocaleString()} 趟</strong> 標準浴缸的水</div>
+              <div class="feel-sub">相當於放滿 <strong>${bathsCount.toLocaleString()} 趟</strong> 標準浴缸的水</div>
             </div>
           </div>
           <div class="feel-compare">
-            ✨ <strong>有感減碳行動：</strong>只要你把其中 3 成新衣消費改為在 ReWear 交換或延長穿著，一年就能省下約 <strong>${savedBySwap} kg 碳排</strong>（少開約 ${Math.round(savedBySwap / 0.21)} 公里車程）！
+            <strong>有感減碳行動：</strong>只要你把其中 3 成新衣消費改為在 ThreadLoop 交換或延長穿著，一年就能省下約 <strong>${savedBySwap} kg 碳排</strong>（少開約 ${Math.round(savedBySwap / 0.21)} 公里車程）！
           </div>
-          <p style="margin:6px 0;">💡 <strong>永續小提醒：</strong>${randomTip}</p>
+          <p style="margin:6px 0;"><strong>永續小提醒：</strong>${randomTip}</p>
           ${rewardNote}
         `;
       } else {
         resBox.innerHTML = `
           <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-            <h3 style="margin:0;">📊 Your Tangible Closet Carbon Report</h3>
+            <h3 style="margin:0;">Your Tangible Closet Carbon Report</h3>
             <span class="status-tag">${levelBadge}</span>
           </div>
           <div class="feel-grid">
             <div class="feel-card">
               <div class="feel-title">Annual Closet Emissions</div>
               <div class="feel-val">${totalCarbon.toLocaleString()} kg CO₂e</div>
-              <div class="feel-sub">🚗 Equal to driving roughly <strong>${driveKm.toLocaleString()} km</strong></div>
+              <div class="feel-sub">Equal to driving roughly <strong>${driveKm.toLocaleString()} km</strong></div>
             </div>
             <div class="feel-card">
               <div class="feel-title">Unworn "Sunk" Emissions</div>
               <div class="feel-val">${sunkCarbon.toLocaleString()} kg CO₂e</div>
-              <div class="feel-sub">🧥 Equal to the annual absorption of <strong>${treesNeeded} trees</strong></div>
+              <div class="feel-sub">Equal to the annual absorption of <strong>${treesNeeded} trees</strong></div>
             </div>
             <div class="feel-card">
               <div class="feel-title">Annual Water Footprint</div>
               <div class="feel-val">${waterLiters.toLocaleString()} L</div>
-              <div class="feel-sub">🛁 Equal to filling <strong>${bathsCount.toLocaleString()} bathtubs</strong></div>
+              <div class="feel-sub">Equal to filling <strong>${bathsCount.toLocaleString()} bathtubs</strong></div>
             </div>
           </div>
           <div class="feel-compare">
-            ✨ <strong>Tangible Action:</strong> Shifting 30% of new purchases to ReWear swaps saves ~<strong>${savedBySwap} kg CO₂e</strong> per year (~${Math.round(savedBySwap / 0.21)} km of driving)!
+            <strong>Tangible Action:</strong> Shifting 30% of new purchases to ThreadLoop swaps saves ~<strong>${savedBySwap} kg CO₂e</strong> per year (~${Math.round(savedBySwap / 0.21)} km of driving)!
           </div>
-          <p style="margin:6px 0;">💡 <strong>Eco Tip:</strong> ${randomTip}</p>
+          <p style="margin:6px 0;"><strong>Eco Tip:</strong> ${randomTip}</p>
           ${rewardNote}
         `;
       }
@@ -2277,7 +2757,7 @@
             <div class="mini-card">
               <div class="mini-img">${media}</div>
               <div class="mini-body">
-                <div><span class="tag">${info.cond}</span> <span class="points" style="font-size:14px;">${it.pts} pt</span></div>
+                <div><span class="tag">${info.cond}</span> <span class="points" style="font-size:13.5px; border:none; padding:0;">${it.pts} pt</span></div>
                 <h4>${info.name}</h4>
                 <p>${info.desc}</p>
                 <div>${action}</div>
@@ -2297,7 +2777,7 @@
             <div class="mini-card">
               <div class="mini-img">${media}</div>
               <div class="mini-body">
-                <div><span class="owner-tag">${t.ownerPrefix}${it.ownerName || '同學'}</span> <span class="points" style="font-size:14px;">${it.pts} pt</span></div>
+                <div><span class="owner-tag">${t.ownerPrefix}${it.ownerName || '同學'}</span> <span class="points" style="font-size:13.5px; border:none; padding:0;">${it.pts} pt</span></div>
                 <h4>${info.name}</h4>
                 <p>${info.desc}</p>
                 <div style="display:flex; gap:6px; flex-wrap:wrap;">
@@ -2320,7 +2800,7 @@
             <div class="mini-card">
               <div class="mini-img">${media}</div>
               <div class="mini-body">
-                <div><span class="owner-tag">${t.ownerPrefix}${it.ownerName || '同學'}</span> <span class="points" style="font-size:14px;">${it.pts} pt</span></div>
+                <div><span class="owner-tag">${t.ownerPrefix}${it.ownerName || '同學'}</span> <span class="points" style="font-size:13.5px; border:none; padding:0;">${it.pts} pt</span></div>
                 <h4>${info.name}</h4>
                 <p>${info.desc}</p>
               </div>
@@ -2370,6 +2850,9 @@
     function renderAll() {
       const t = dict[state.lang];
       document.getElementById('brand-title').innerText = t.brand;
+      document.getElementById('brand-sub').innerText = t.brandSub;
+      document.getElementById('hero-brand').innerText = t.heroBrand;
+
       document.getElementById('nav-market').innerText = t.navMarket;
       document.getElementById('nav-list').innerText = t.navList;
       document.getElementById('nav-quiz').innerText = t.navQuiz;
@@ -2392,6 +2875,7 @@
 
       document.getElementById('hero-title').innerText = t.heroTitle;
       document.getElementById('hero-desc').innerText = t.heroDesc;
+      document.getElementById('hero-stamp').innerText = t.heroStamp;
 
       document.getElementById('market-title').innerText = t.marketTitle;
       document.getElementById('filter-label').innerText = t.filterLabel;
@@ -2420,6 +2904,7 @@
       document.getElementById('btn-submit-item').innerText = t.btnSubmitItem;
 
       document.getElementById('quiz-title').innerText = t.quizTitle;
+      document.getElementById('sdg-info-box').innerHTML = t.sdgHtml;
       document.getElementById('quiz-reward-note').innerHTML = t.quizRewardNote;
       document.getElementById('q1-text').innerText = t.q1Text;
       document.getElementById('q1-o1').innerText = t.q1O1;
