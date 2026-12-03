@@ -4,6 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>ThreadLoop 織迴 | 永續循環選物與衣櫥誌</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Mochiy+Pop+One&family=Noto+Sans+TC:wght@400;600;700;800&family=Rubik+Bubbles&display=swap" rel="stylesheet">
   <style>
     :root {
       --bg-paper: #F6F3EC;
@@ -21,10 +24,13 @@
       --ochre-soft: #FBF4E1;
       --forest: #2D5A47;
       --forest-soft: #E5EFEA;
+      --font-bubble-en: 'Rubik Bubbles', cursive;
+      --font-bubble-zh: 'Mochiy Pop One', 'Noto Sans TC', sans-serif;
+      --font-body: 'Noto Sans TC', 'Microsoft JhengHei', sans-serif;
     }
     * { box-sizing: border-box; }
     body {
-      font-family: "Noto Sans TC", "Microsoft JhengHei", "Segoe UI", sans-serif;
+      font-family: var(--font-body);
       margin: 0;
       background: var(--bg-paper);
       color: var(--ink-main);
@@ -32,11 +38,72 @@
       letter-spacing: 0.01em;
     }
 
-    /* 主導覽列 */
+    /* 統一的泡泡字標樣式：大標題與左上角小標題共用同款邏輯 */
+    .bubble-lockup {
+      display: inline-flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+    }
+    .bubble-en {
+      font-family: var(--font-bubble-en);
+      font-weight: 400;
+      color: var(--denim);
+      letter-spacing: 0.02em;
+      line-height: 1.08;
+    }
+    .bubble-zh {
+      font-family: var(--font-bubble-zh);
+      font-weight: 400;
+      color: var(--terra);
+      letter-spacing: 0.08em;
+      line-height: 1.1;
+      display: inline-block;
+      filter: url(#knit-bubble-clean);
+    }
+
+    /* 左上角小標題 */
+    .bubble-lockup--nav {
+      gap: 7px;
+    }
+    .bubble-lockup--nav .bubble-en {
+      font-size: 24px;
+      text-shadow:
+        1px 1px 0px #F6F3EC,
+        2px 2px 0px var(--ochre),
+        2.8px 2.8px 0px var(--ink-main);
+    }
+    .bubble-lockup--nav .bubble-zh {
+      font-size: 18px;
+      text-shadow:
+        1px 1px 0px #F6F3EC,
+        2px 2px 0px var(--ink-main);
+    }
+
+    /* 主視覺大標題（收斂毛邊，維持清楚辨識度） */
+    .bubble-lockup--hero {
+      gap: 14px;
+      margin-bottom: 8px;
+    }
+    .bubble-lockup--hero .bubble-en {
+      font-size: 46px;
+      text-shadow:
+        2px 2px 0px #F6F3EC,
+        4px 4px 0px var(--ochre),
+        5.5px 5.5px 0px var(--ink-main);
+    }
+    .bubble-lockup--hero .bubble-zh {
+      font-size: 36px;
+      text-shadow:
+        1.5px 1.5px 0px #F6F3EC,
+        3px 3px 0px var(--ochre),
+        4px 4px 0px var(--ink-main);
+    }
+
+    /* 導覽列 */
     header {
       background: var(--bg-card);
       border-bottom: 1.5px solid var(--border-dark);
-      padding: 14px 28px;
+      padding: 12px 28px;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -49,17 +116,15 @@
     .brand-wrap { display: flex; flex-direction: column; }
     header h1 {
       margin: 0;
-      font-size: 22px;
-      font-weight: 800;
-      letter-spacing: 0.04em;
-      color: var(--ink-main);
+      line-height: 1.1;
     }
     .brand-sub {
-      font-size: 11px;
+      font-size: 10.5px;
       color: var(--ink-sub);
-      letter-spacing: 0.1em;
+      letter-spacing: 0.14em;
       text-transform: uppercase;
-      margin-top: 1px;
+      margin-top: 3px;
+      font-weight: 700;
     }
     .nav-group { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
     nav { display: flex; flex-wrap: wrap; gap: 4px; }
@@ -75,6 +140,7 @@
       font-weight: 600;
       transition: 0.18s;
       position: relative;
+      font-family: var(--font-body);
     }
     nav button:hover { color: var(--ink-main); background: var(--bg-tint); }
     nav button.active {
@@ -118,11 +184,11 @@
     }
     .lang-btn:hover { background: var(--ochre-soft); }
 
-    /* 主視覺：簡潔雜誌刊頭 */
+    /* 主視覺刊頭 */
     .hero {
       background: var(--bg-tint);
       border-bottom: 1px solid var(--border-line);
-      padding: 26px 28px;
+      padding: 28px 28px;
     }
     .hero-inner {
       max-width: 1100px;
@@ -131,21 +197,13 @@
       justify-content: space-between;
       align-items: flex-end;
       flex-wrap: wrap;
-      gap: 16px;
-    }
-    .hero-brand-name {
-      font-size: 28px;
-      font-weight: 900;
-      color: var(--ink-main);
-      letter-spacing: 0.03em;
-      display: block;
-      margin-bottom: 4px;
+      gap: 18px;
     }
     .hero h2 {
       font-size: 18px;
-      margin: 4px 0;
+      margin: 6px 0 4px;
       color: var(--ink-main);
-      font-weight: 700;
+      font-weight: 800;
     }
     .hero p {
       font-size: 14px;
@@ -154,14 +212,15 @@
       color: var(--ink-sub);
     }
     .hero-stamp {
-      border: 1px dashed var(--border-dark);
-      padding: 10px 14px;
+      border: 1.5px dashed var(--border-dark);
+      padding: 11px 15px;
       border-radius: 4px;
       background: var(--bg-card);
       font-size: 12.5px;
       color: var(--ink-main);
       font-weight: 600;
       white-space: pre-line;
+      box-shadow: 3px 3px 0 rgba(30, 53, 47, 0.08);
     }
 
     /* 主內容區塊 */
@@ -177,7 +236,12 @@
       padding-bottom: 10px;
       margin-bottom: 20px;
     }
-    .section-head h2 { margin: 0; font-size: 21px; font-weight: 800; }
+    .section-head h2 {
+      margin: 0;
+      font-size: 21px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+    }
 
     /* 篩選與搜尋列 */
     .filter-bar {
@@ -208,16 +272,17 @@
       color: #FCFBF7;
       border-color: var(--ink-main);
     }
-    .search-input {
+    .search-input, .sort-select {
       padding: 6px 12px;
       border: 1px solid var(--border-line);
       border-radius: 4px;
       font-size: 13px;
-      min-width: 190px;
       background: var(--bg-paper);
       color: var(--ink-main);
+      font-family: inherit;
     }
-    .search-input:focus { outline: none; border-color: var(--ink-main); background: #fff; }
+    .search-input { min-width: 175px; }
+    .search-input:focus, .sort-select:focus { outline: none; border-color: var(--ink-main); background: #fff; }
     .avail-toggle {
       font-size: 13px;
       color: var(--ink-main);
@@ -229,9 +294,7 @@
       margin-left: 4px;
     }
 
-    /* ============================================================
-       剪貼簿／明信片感市集 (Scrapbook Photo-Print)
-       ============================================================ */
+    /* 剪貼簿／明信片感市集 */
     .scrapbook-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
@@ -260,7 +323,6 @@
     }
     .scrap-card.sold-card { opacity: 0.68; }
 
-    /* 右上角編號貼紙 (#01, #02) */
     .scrap-badge-num {
       position: absolute;
       top: -10px;
@@ -277,7 +339,6 @@
       box-shadow: 0 2px 5px rgba(0,0,0,0.16);
     }
 
-    /* 相紙框照片區 */
     .scrap-photo-frame {
       height: 195px;
       background: var(--bg-tint);
@@ -307,7 +368,6 @@
       pointer-events: none;
     }
 
-    /* 收藏愛心鈕 */
     .fav-btn {
       position: absolute;
       top: 8px;
@@ -411,7 +471,7 @@
     }
     .btn-comment:hover { border-color: var(--ink-main); background: var(--bg-tint); }
 
-    /* SDGs 12 & 13 介紹卡（放在衣櫃碳排檢測區） */
+    /* SDGs 12 & 13 介紹卡 */
     .sdg-card {
       background: var(--bg-paper);
       border: 1.5px solid var(--border-dark);
@@ -626,10 +686,32 @@
 </head>
 <body>
 
+  <!-- 柔和泡泡輪廓濾鏡：收斂毛邊，讓「織迴」保留圓潤泡泡感且清楚好認 -->
+  <svg width="0" height="0" style="position:absolute; pointer-events:none;" aria-hidden="true">
+    <defs>
+      <filter id="knit-bubble-clean" x="-10%" y="-10%" width="120%" height="120%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.065" numOctaves="1" seed="11" result="noise"/>
+        <feMorphology in="SourceAlpha" operator="dilate" radius="0.7" result="fat"/>
+        <feDisplacementMap in="fat" in2="noise" scale="1.35" xChannelSelector="R" yChannelSelector="G" result="bubblyShape"/>
+        <feFlood flood-color="#C85A32" result="fillColor"/>
+        <feComposite in="fillColor" in2="bubblyShape" operator="in" result="coloredBubble"/>
+        <feMerge>
+          <feMergeNode in="coloredBubble"/>
+          <feMergeNode in="SourceGraphic"/>
+        </feMerge>
+      </filter>
+    </defs>
+  </svg>
+
   <!-- 主導覽列 -->
   <header>
     <div class="brand-wrap">
-      <h1 id="brand-title">ThreadLoop 織迴</h1>
+      <h1>
+        <span class="bubble-lockup bubble-lockup--nav">
+          <span class="bubble-en">ThreadLoop</span>
+          <span class="bubble-zh">織迴</span>
+        </span>
+      </h1>
       <span class="brand-sub" id="brand-sub">Circular Wardrobe & Upcycle Studio</span>
     </div>
     <div class="nav-group">
@@ -645,11 +727,14 @@
     </div>
   </header>
 
-  <!-- 主視覺刊頭 -->
+  <!-- 主視覺刊頭（與左上角小標題使用相同泡泡效果，中英文皆保留「織迴」） -->
   <div class="hero">
     <div class="hero-inner">
       <div>
-        <span class="hero-brand-name" id="hero-brand">ThreadLoop 織迴</span>
+        <div class="bubble-lockup bubble-lockup--hero">
+          <span class="bubble-en">ThreadLoop</span>
+          <span class="bubble-zh">織迴</span>
+        </div>
         <h2 id="hero-title">少買一件新衣、多換一次循環，讓衣櫃成為減碳起點</h2>
         <p id="hero-desc">以點數取代現金流通閒置衣物，把看不見的製衣碳排與水足跡轉化為日常行動。</p>
       </div>
@@ -670,6 +755,11 @@
       <button class="filter-btn" id="f-bottom" onclick="filterItems('bottom', this)">褲裝 / 裙裝</button>
       <button class="filter-btn" id="f-acc" onclick="filterItems('acc', this)">配件 / 包包</button>
       <input type="text" id="market-search" class="search-input" placeholder="搜尋衣物或賣家..." oninput="renderMarket()">
+      <select id="market-sort" class="sort-select" onchange="renderMarket()">
+        <option value="default" id="sort-default">排序：最新刊登</option>
+        <option value="pts-asc" id="sort-asc">點數：低 → 高</option>
+        <option value="pts-desc" id="sort-desc">點數：高 → 低</option>
+      </select>
       <label class="avail-toggle"><input type="checkbox" id="only-avail-chk" onchange="renderMarket()"> <span id="only-avail-lbl">只看可交換</span></label>
     </div>
     <div class="scrapbook-grid" id="item-grid"></div>
@@ -725,7 +815,7 @@
     </div>
   </div>
 
-  <!-- 3. 衣櫃碳排有感檢測（含 SDGs 12 & 13 關聯說明） -->
+  <!-- 3. 衣櫃碳排有感檢測 -->
   <div id="quiz" class="section">
     <div class="section-head">
       <h2 id="quiz-title">衣櫃碳排有感檢測——把抽象碳排變成生活感受</h2>
@@ -1047,6 +1137,8 @@
     const TAB_KEY = 'rewear_active_tab';
     const RESET_PASSCODE = 'NanaAnna1015522';
     const BASIC_ICONS = ['👕', '🧥', '👗', '👖', '👜', '👟', '🧢', '🧣'];
+    const MAX_UPLOAD_BYTES = 6 * 1024 * 1024;
+    const MAX_LOG_ITEMS = 200;
 
     let uploadedImageData = '';
     let editedImageData = '';
@@ -1097,14 +1189,14 @@
 
     const ecoTips = {
       zh: [
-        '只要將其中 3 件新衣改為在 ThreadLoop 交換二手衣，就能立刻減少約 30 公斤碳排！',
+        '只要將其中 3 件新衣改為在 ThreadLoop 織迴 交換二手衣，就能立刻減少約 30 公斤碳排！',
         '每多穿一件舊衣 9 個月，就能減少約 20%～30% 的碳足跡與水資源浪費！',
         '買衣服前先想「這件會穿超過 30 次嗎？」，能幫你避開 80% 的衝動快時尚消費！',
         '把穿不到的舊 T-shirt 改造成環保袋或居家抹布，能延長紡織品生命週期並減少垃圾焚燒碳排！',
         '洗衣時多用冷水洗滌並自然晾乾，每週可為地球省下數公斤的烘衣機電力碳排！'
       ],
       en: [
-        'Swapping just 3 new items for second-hand pieces on ThreadLoop saves roughly 30 kg of CO₂e!',
+        'Swapping just 3 new items for second-hand pieces on ThreadLoop 織迴 saves roughly 30 kg of CO₂e!',
         'Extending the active life of a garment by just 9 months reduces its carbon and water footprint by 20%–30%!',
         'Ask yourself "Will I wear this at least 30 times?" before buying to cut 80% of impulse fast-fashion waste!',
         'Upcycling an unworn tee into a tote bag keeps textiles out of landfills and saves manufacturing emissions!',
@@ -1114,9 +1206,7 @@
 
     const dict = {
       zh: {
-        brand: 'ThreadLoop 織迴',
         brandSub: 'Circular Wardrobe & Upcycle Studio',
-        heroBrand: 'ThreadLoop 織迴',
         navMarket: '二手選物市集', navList: '上架衣物', navQuiz: '衣櫃碳排檢測', navDiy: '舊衣改造工坊', navCloset: '我的衣櫃',
         loginPromptBtn: '👤 請先登入', langBtn: 'EN / 中文',
         heroTitle: '少買一件新衣、多換一次循環，讓衣櫃成為減碳起點',
@@ -1125,6 +1215,8 @@
         marketTitle: '二手選物交換市集', filterLabel: '分類篩選：',
         fAll: '全部衣物', fTop: '上衣 / 外套', fBottom: '褲裝 / 裙裝', fAcc: '配件 / 包包',
         searchPh: '搜尋衣物或賣家...', onlyAvailLbl: '只看可交換',
+        sortDefault: '排序：最新刊登', sortAsc: '點數：低 → 高', sortDesc: '點數：高 → 低',
+        imgTooLargeAlert: '圖片檔案超過 6MB，請選擇較小的照片或壓縮後再上傳。',
         zoomHint: '點擊看大圖', lbClose: '關閉看圖',
         marketEmpty: '目前市集還沒有符合條件的衣物，快去「上架衣物」刊登吧！',
         favSave: '♡ 收藏', favSaved: '♥ 已收藏',
@@ -1142,7 +1234,7 @@
         btnSubmitItem: '刊登衣物（等待有人交換）',
         quizTitle: '衣櫃碳排有感檢測——把抽象碳排變成生活感受',
         sdgHtml: `
-          <h3>ThreadLoop 與聯合國永續發展目標（UN SDGs）的關聯</h3>
+          <h3>ThreadLoop 織迴 與聯合國永續發展目標（UN SDGs）的關聯</h3>
           <div class="sdg-grid">
             <div class="sdg-item">
               <strong>SDG 12 責任消費與生產</strong>
@@ -1260,9 +1352,7 @@
         logQuiz: () => `[完成檢測] 首次完成衣櫃碳排有感檢測，獲得 +150 pt`
       },
       en: {
-        brand: 'ThreadLoop',
         brandSub: 'Circular Wardrobe & Upcycle Studio',
-        heroBrand: 'ThreadLoop',
         navMarket: 'Swap Market', navList: 'List Item', navQuiz: 'Carbon Checkup', navDiy: 'Upcycle Studio', navCloset: 'My Ledger',
         loginPromptBtn: '👤 Sign In', langBtn: '中文 / EN',
         heroTitle: 'Buy Less, Swap More, Give Every Garment a Second Life',
@@ -1271,6 +1361,8 @@
         marketTitle: 'Curated Second-Hand Swap Market', filterLabel: 'Category:',
         fAll: 'All Items', fTop: 'Tops & Outerwear', fBottom: 'Pants & Skirts', fAcc: 'Bags & Accessories',
         searchPh: 'Search item or seller...', onlyAvailLbl: 'Available only',
+        sortDefault: 'Sort: Latest', sortAsc: 'Points: Low → High', sortDesc: 'Points: High → Low',
+        imgTooLargeAlert: 'Image exceeds 6MB. Please choose a smaller photo.',
         zoomHint: 'Click to zoom', lbClose: 'Close Photo',
         marketEmpty: 'No matching items yet. Head to "List Item" to post!',
         favSave: '♡ Save', favSaved: '♥ Saved',
@@ -1288,7 +1380,7 @@
         btnSubmitItem: 'List Item (Wait for Swap)',
         quizTitle: 'Closet Carbon Checkup: Making Carbon Tangible',
         sdgHtml: `
-          <h3>How ThreadLoop Connects to the UN SDGs</h3>
+          <h3>How ThreadLoop 織迴 Connects to the UN SDGs</h3>
           <div class="sdg-grid">
             <div class="sdg-item">
               <strong>SDG 12 · Responsible Consumption & Production</strong>
@@ -1373,7 +1465,7 @@
         cmClose: 'Close', cmPh: 'Ask about size, condition, or meetup...', cmSend: 'Post',
         cmEmpty: 'No comments yet. Ask a question or leave a note below!',
         replyBtn: 'Reply', replyingTo: (nick) => `Replying to @${nick}`, clearReplyBtn: 'Clear',
-        umTitle: 'Sign In to ThreadLoop',
+        umTitle: 'Sign In to ThreadLoop 織迴',
         umDesc: 'Enter your <strong>Unique Account ID (Student ID / Email)</strong> and <strong>Display Name</strong>. New accounts start at 0 pt—complete the Carbon Checkup to earn <strong>+150 pt</strong>.',
         umIdLbl: 'Unique Account ID / Student ID', umIdPh: 'e.g., s112001 or green_01',
         umNameLbl: 'Display Nickname', umNamePh: 'e.g., Chloe',
@@ -1439,6 +1531,13 @@
       return getInitialState(1);
     }
 
+    function pushLog(entry) {
+      state.logs.unshift(entry);
+      if (state.logs.length > MAX_LOG_ITEMS) {
+        state.logs.length = MAX_LOG_ITEMS;
+      }
+    }
+
     function ensureUserRecord(id, name) {
       if (!state.users[id]) {
         state.users[id] = { name: name || id, points: 0, quizRewarded: false, favorites: [], unreadCount: 0 };
@@ -1487,7 +1586,13 @@
       }
     }
 
-    async function syncFromCloud() {
+    async function syncFromCloud(isBackground = false) {
+      if (isBackground) {
+        const hasOpenModal = document.querySelector('.modal-backdrop.open, .lightbox-backdrop.open');
+        const activeTag = document.activeElement ? document.activeElement.tagName : '';
+        if (hasOpenModal || ['INPUT', 'TEXTAREA', 'SELECT'].includes(activeTag)) return;
+      }
+
       try {
         const res = await fetch(`${CLOUD_BASE_URL}/rewear_data.json`);
         const data = await res.json();
@@ -1533,7 +1638,7 @@
             items: (data.items || []).map(it => ({ ...it, comments: Array.isArray(it.comments) ? it.comments : [] })),
             diyPosts: data.diyPosts || [],
             offers: Array.isArray(data.offers) ? data.offers : [],
-            logs: Array.isArray(data.logs) ? data.logs : []
+            logs: Array.isArray(data.logs) ? data.logs.slice(0, MAX_LOG_ITEMS) : []
           };
 
           if (currentAccount) {
@@ -1546,11 +1651,11 @@
           localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
           renderAll();
           if (commentingItemId) renderCommentList();
-        } else {
+        } else if (!isBackground) {
           await persistState();
         }
       } catch (err) {
-        console.warn('Unable to read cloud data:', err);
+        if (!isBackground) console.warn('Unable to read cloud data:', err);
       }
     }
 
@@ -1667,6 +1772,7 @@
     }
 
     function previewUploadImage(e, previewId, targetMode) {
+      const t = dict[state.lang];
       const file = e.target.files[0];
       const preview = document.getElementById(previewId);
       if (!file) {
@@ -1674,6 +1780,12 @@
         if (targetMode === 'edit') editedImageData = '';
         if (targetMode === 'diyAdd') diyUploadedImageData = '';
         if (targetMode === 'diyEdit') diyEditedImageData = '';
+        preview.style.display = 'none';
+        return;
+      }
+      if (file.size > MAX_UPLOAD_BYTES) {
+        alert(t.imgTooLargeAlert);
+        e.target.value = '';
         preview.style.display = 'none';
         return;
       }
@@ -1739,8 +1851,18 @@
       commentingItemId = null;
       replyToNickname = '';
       replyToUserId = '';
-      document.querySelectorAll('.modal-backdrop').forEach(m => m.classList.remove('open'));
+      document.querySelectorAll('.modal-backdrop').forEach(m => {
+        if (m.id === 'user-modal' && !currentAccount) return;
+        m.classList.remove('open');
+      });
     }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeImageLightbox();
+        closeModals();
+      }
+    });
 
     function toggleLang() {
       state.lang = state.lang === 'zh' ? 'en' : 'zh';
@@ -1929,7 +2051,7 @@
 
       notifyTargets.forEach(targetId => {
         addUnreadNotification(targetId);
-        state.logs.unshift({
+        pushLog({
           type: 'comment_received',
           targetId,
           senderName: currentAccount.name,
@@ -1955,6 +2077,7 @@
       const favIds = userRec ? userRec.favorites : [];
       const keyword = (document.getElementById('market-search')?.value || '').trim().toLowerCase();
       const onlyAvail = document.getElementById('only-avail-chk')?.checked || false;
+      const sortMode = document.getElementById('market-sort')?.value || 'default';
 
       const filtered = state.items
         .filter(it => currentFilter === 'all' || it.cat === currentFilter)
@@ -1968,7 +2091,10 @@
         .sort((a, b) => {
           const aSold = a.status === 'swapped' ? 1 : 0;
           const bSold = b.status === 'swapped' ? 1 : 0;
-          return aSold - bSold;
+          if (aSold !== bSold) return aSold - bSold;
+          if (sortMode === 'pts-asc') return a.pts - b.pts;
+          if (sortMode === 'pts-desc') return b.pts - a.pts;
+          return 0;
         });
 
       if (!filtered.length) {
@@ -2079,7 +2205,7 @@
       item.swappedByName = currentAccount.name;
 
       const dispName = (item[state.lang] || item.zh).name;
-      state.logs.unshift({
+      pushLog({
         type: 'swap',
         buyerId: currentAccount.id,
         buyerName: currentAccount.name,
@@ -2124,7 +2250,7 @@
 
       if (item.ownerId) addUnreadNotification(item.ownerId, item.ownerName);
 
-      state.logs.unshift({
+      pushLog({
         type: 'bargain_sent',
         buyerId: currentAccount.id,
         sellerId: item.ownerId,
@@ -2134,7 +2260,7 @@
         pts: offerPts
       });
 
-      state.logs.unshift({
+      pushLog({
         type: 'bargain_received',
         sellerId: item.ownerId,
         buyerName: currentAccount.name,
@@ -2181,7 +2307,7 @@
       };
 
       state.items.unshift(newItem);
-      state.logs.unshift({
+      pushLog({
         type: 'list',
         ownerId: currentAccount.id,
         ownerName: currentAccount.name,
@@ -2212,7 +2338,7 @@
 
       state.items = state.items.filter(i => i.id !== itemId);
       state.offers = state.offers.filter(o => o.itemId !== itemId);
-      state.logs.unshift({
+      pushLog({
         type: 'cancel_list',
         ownerId: currentAccount.id,
         name: item.zh.name,
@@ -2407,7 +2533,7 @@
       const authorName = post.zh.author || '創作者';
       addUserPoints(authorId, 1, authorName);
 
-      state.logs.unshift({
+      pushLog({
         type: 'like',
         likerId: currentAccount.id,
         likerName: currentAccount.name,
@@ -2515,7 +2641,7 @@
 
       state.offers.splice(idx, 1);
       const dispName = state.lang === 'en' ? offer.enName : offer.zhName;
-      state.logs.unshift({
+      pushLog({
         type: 'swap',
         buyerId: offer.buyerId,
         buyerName: offer.buyerName || '同學',
@@ -2540,7 +2666,7 @@
 
       if (offer.buyerId) {
         addUnreadNotification(offer.buyerId, offer.buyerName);
-        state.logs.unshift({
+        pushLog({
           type: 'bargain_rejected',
           buyerId: offer.buyerId,
           sellerName: currentAccount.name,
@@ -2598,7 +2724,7 @@
         if (!isLangRefresh && !userRec.quizRewarded) {
           userRec.quizRewarded = true;
           userRec.points += 150;
-          state.logs.unshift({
+          pushLog({
             type: 'quiz',
             userId: currentAccount.id,
             userName: currentAccount.name,
@@ -2639,7 +2765,7 @@
             </div>
           </div>
           <div class="feel-compare">
-            <strong>有感減碳行動：</strong>只要你把其中 3 成新衣消費改為在 ThreadLoop 交換或延長穿著，一年就能省下約 <strong>${savedBySwap} kg 碳排</strong>（少開約 ${Math.round(savedBySwap / 0.21)} 公里車程）！
+            <strong>有感減碳行動：</strong>只要你把其中 3 成新衣消費改為在 ThreadLoop 織迴 交換或延長穿著，一年就能省下約 <strong>${savedBySwap} kg 碳排</strong>（少開約 ${Math.round(savedBySwap / 0.21)} 公里車程）！
           </div>
           <p style="margin:6px 0;"><strong>永續小提醒：</strong>${randomTip}</p>
           ${rewardNote}
@@ -2668,7 +2794,7 @@
             </div>
           </div>
           <div class="feel-compare">
-            <strong>Tangible Action:</strong> Shifting 30% of new purchases to ThreadLoop swaps saves ~<strong>${savedBySwap} kg CO₂e</strong> per year (~${Math.round(savedBySwap / 0.21)} km of driving)!
+            <strong>Tangible Action:</strong> Shifting 30% of new purchases to ThreadLoop 織迴 swaps saves ~<strong>${savedBySwap} kg CO₂e</strong> per year (~${Math.round(savedBySwap / 0.21)} km of driving)!
           </div>
           <p style="margin:6px 0;"><strong>Eco Tip:</strong> ${randomTip}</p>
           ${rewardNote}
@@ -2849,9 +2975,7 @@
 
     function renderAll() {
       const t = dict[state.lang];
-      document.getElementById('brand-title').innerText = t.brand;
       document.getElementById('brand-sub').innerText = t.brandSub;
-      document.getElementById('hero-brand').innerText = t.heroBrand;
 
       document.getElementById('nav-market').innerText = t.navMarket;
       document.getElementById('nav-list').innerText = t.navList;
@@ -2884,6 +3008,9 @@
       document.getElementById('f-bottom').innerText = t.fBottom;
       document.getElementById('f-acc').innerText = t.fAcc;
       document.getElementById('market-search').placeholder = t.searchPh;
+      document.getElementById('sort-default').innerText = t.sortDefault;
+      document.getElementById('sort-asc').innerText = t.sortAsc;
+      document.getElementById('sort-desc').innerText = t.sortDesc;
       document.getElementById('only-avail-lbl').innerText = t.onlyAvailLbl;
 
       document.getElementById('list-title').innerText = t.listTitle;
@@ -2990,7 +3117,8 @@
     if (!currentAccount) {
       openUserModal();
     }
-    syncFromCloud();
+    syncFromCloud(false);
+    setInterval(() => syncFromCloud(true), 12000);
   </script>
 </body>
 </html>
