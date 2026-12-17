@@ -1022,12 +1022,13 @@
     }
 
     .diy-thumb {
-      width: 96px;
-      height: 78px;
+      width: 112px;
+      height: 84px;
       object-fit: cover;
       border-radius: 6px;
       border: 1px solid var(--border-line);
       flex-shrink: 0;
+      background: var(--bg-paper);
     }
 
     .diy-info {
@@ -2049,14 +2050,40 @@
 
   <script>
     const CLOUD_BASE_URL = 'https://final-project-8e175-default-rtdb.firebaseio.com';
-    const STORAGE_KEY = 'rewear_prod_v7';
-    const ACCOUNT_KEY = 'rewear_current_account_v7';
+    const STORAGE_KEY = 'rewear_prod_v8';
+    const ACCOUNT_KEY = 'rewear_current_account_v8';
     const TAB_KEY = 'rewear_active_tab';
     const RESET_PASSCODE = 'NanaAnna1015522';
     const MAX_UPLOAD_BYTES = 6 * 1024 * 1024;
     const MAX_LOG_ITEMS = 200;
     const VISIBLE_LOG_LIMIT = 5;
     const HERO_SLIDE_MS = 5000;
+
+    const SAMPLE_DIY_IMG_TOTE = 'data:image/svg+xml;utf8,' + encodeURIComponent(`
+      <svg xmlns="http://www.w3.org/2000/svg" width="480" height="320" viewBox="0 0 480 320">
+        <rect width="480" height="320" fill="#F4EFE6"/>
+        <rect x="18" y="18" width="444" height="284" rx="14" fill="#FCFBF7" stroke="#223531" stroke-width="2" stroke-dasharray="8 6"/>
+        <path d="M185 88 C185 52, 295 52, 295 88" fill="none" stroke="#2E6F5E" stroke-width="9" stroke-linecap="round"/>
+        <path d="M155 88 L325 88 L340 232 L140 232 Z" fill="#E5F0EC" stroke="#223531" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M140 232 L156 254 L172 232 L188 254 L204 232 L220 254 L236 232 L252 254 L268 232 L284 254 L300 232 L316 254 L340 232" fill="none" stroke="#C85A32" stroke-width="3.5" stroke-linejoin="round"/>
+        <circle cx="240" cy="156" r="26" fill="#C85A32" opacity="0.16"/>
+        <text x="240" y="162" text-anchor="middle" font-family="sans-serif" font-size="18" font-weight="bold" fill="#2E6F5E">DIY TOTE</text>
+        <text x="240" y="282" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#546460">Upcycled T-Shirt Tote Sample</text>
+      </svg>
+    `);
+
+    const SAMPLE_DIY_IMG_SLEEVE = 'data:image/svg+xml;utf8,' + encodeURIComponent(`
+      <svg xmlns="http://www.w3.org/2000/svg" width="480" height="320" viewBox="0 0 480 320">
+        <rect width="480" height="320" fill="#F4EFE6"/>
+        <rect x="18" y="18" width="444" height="284" rx="14" fill="#FCFBF7" stroke="#223531" stroke-width="2" stroke-dasharray="8 6"/>
+        <rect x="132" y="76" width="216" height="162" rx="14" fill="#DCE6F2" stroke="#223531" stroke-width="3"/>
+        <path d="M132 108 L348 108" stroke="#3D5A80" stroke-width="3" stroke-dasharray="6 4"/>
+        <circle cx="240" cy="108" r="9" fill="#D99B26" stroke="#223531" stroke-width="2.5"/>
+        <rect x="166" y="132" width="148" height="82" rx="8" fill="#FCFBF7" stroke="#3D5A80" stroke-width="2"/>
+        <text x="240" y="179" text-anchor="middle" font-family="sans-serif" font-size="17" font-weight="bold" fill="#3D5A80">DENIM SLEEVE</text>
+        <text x="240" y="282" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#546460">Upcycled Denim Laptop Sleeve Sample</text>
+      </svg>
+    `);
 
     let uploadedImageData = '';
     let editedImageData = '';
@@ -2089,7 +2116,7 @@
 
     const defaultDiy = [
       {
-        id: 101, authorId: 'user_han', stars: 2, minutes: 15, likes: 0, likedBy: [], img: '',
+        id: 101, authorId: 'user_han', stars: 2, minutes: 15, likes: 0, likedBy: [], img: SAMPLE_DIY_IMG_TOTE,
         zh: { author: '阿涵', name: '舊 T-shirt 變身「編織環保購物袋」',
           desc: '只需一把剪刀！剪去袖子與領口，將下擺剪成流蘇打結，15 分鐘完成超耐用買菜袋。',
           steps: '1. 剪掉 T-shirt 兩側袖子與領口。\n2. 衣服翻面，底部剪出約 5 公分長的流蘇條。\n3. 將前後兩片流蘇兩兩打死結。\n4. 翻回正面即完成耐用購物袋！' },
@@ -2098,7 +2125,7 @@
           steps: '1. Cut off sleeves and collar of the t-shirt.\n2. Turn inside out and cut ~5cm fringe strips at the bottom.\n3. Tie paired front/back fringes tightly.\n4. Turn right-side out—done!' }
       },
       {
-        id: 102, authorId: 'user_yu', stars: 3, minutes: 30, likes: 0, likedBy: [], img: '',
+        id: 102, authorId: 'user_yu', stars: 3, minutes: 30, likes: 0, likedBy: [], img: SAMPLE_DIY_IMG_SLEEVE,
         zh: { author: '小宇', name: '破洞牛仔褲改造成「文青筆電保護套」',
           desc: '利用牛仔布耐磨的特性，裁剪褲管並縫合底部，加上鈕扣就能保護平板與筆電。',
           steps: '1. 測量筆電長寬，裁剪牛仔褲大腿較寬處。\n2. 翻面縫合底部邊緣。\n3. 頂部留出翻蓋空間並縫上鈕扣即完成！' },
@@ -2560,12 +2587,26 @@
       };
     }
 
+    function hydrateSampleDiyImages(posts) {
+      const sampleImgById = {
+        101: SAMPLE_DIY_IMG_TOTE,
+        102: SAMPLE_DIY_IMG_SLEEVE
+      };
+      return (posts || []).map(p => {
+        if (!p.img && sampleImgById[p.id]) {
+          return { ...p, img: sampleImgById[p.id] };
+        }
+        return p;
+      });
+    }
+
     function loadLocalState() {
       try {
         const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
         if (saved && Array.isArray(saved.items) && Array.isArray(saved.diyPosts)) {
           if (typeof saved.resetVersion !== 'number') saved.resetVersion = 1;
           if (!saved.users) saved.users = getInitialState(saved.resetVersion).users;
+          saved.diyPosts = hydrateSampleDiyImages(saved.diyPosts);
           if (!Array.isArray(saved.offers)) saved.offers = [];
           if (!Array.isArray(saved.logs)) saved.logs = [];
           return saved;
@@ -2708,7 +2749,7 @@
               comments: Array.isArray(it.comments) ? it.comments : [],
               reviewedByBuyer: Boolean(it.reviewedByBuyer)
             })),
-            diyPosts: data.diyPosts || [],
+            diyPosts: hydrateSampleDiyImages(data.diyPosts || []),
             offers: Array.isArray(data.offers) ? data.offers : [],
             logs: Array.isArray(data.logs) ? data.logs.slice(0, MAX_LOG_ITEMS) : []
           };
